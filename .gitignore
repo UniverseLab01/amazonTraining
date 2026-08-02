@@ -16,3 +16,6 @@ data/embeddings_cache/
 *.csv
 !sample_data/
 !sample_data/**
+web/node_modules/
+web/.next/
+web/out/

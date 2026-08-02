@@ -6,6 +6,7 @@
 
 ```
 amazonTraining/
+├── web/                        # Universe Lab 官網（Next.js Landing）
 ├── app/
 │   ├── main.py                 # FastAPI 對外服務（API + 簡易網頁）
 │   ├── streamlit_app.py        # Streamlit 客戶端 UI
@@ -20,6 +21,16 @@ amazonTraining/
 ├── requirements.txt
 └── .env.example
 ```
+
+### 官網（Universe Lab Landing）
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+詳見 `web/README.md`。
 
 ## 資料流
 
