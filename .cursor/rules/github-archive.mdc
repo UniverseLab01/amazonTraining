@@ -1,0 +1,35 @@
+---
+description: 每次版本調整後自動歸檔並推送到 GitHub
+alwaysApply: true
+---
+
+# GitHub 自動歸檔
+
+使用者要求：完成任何「版本調整 / 功能改動 / 修復」後，**不必再詢問是否 commit**，直接在本機歸檔並推送到 GitHub。
+
+## 遠端資訊
+
+- Remote：`origin` → `https://github.com/UniverseLab01/amazonTraining.git`
+- 預設分支：`main`
+- 帳號：`UniverseLab01`（使用已安裝的 `gh`：`$HOME/.local/bin/gh`）
+
+## 每次改完程式後必做
+
+1. `git status` / `git diff` / `git log -5 --oneline` 確認變更
+2. **不要**提交 `.env`、金鑰、`.venv/`、`data/embeddings_cache/`、上傳的報表
+3. 用 Conventional Commits 寫訊息（`feat:` / `fix:` / `refactor:` / `docs:` / `chore:`）
+4. `git add` → `git commit` → `git push -u origin HEAD`（或 `git push origin main`）
+5. 若是可辨識的版本里程碑（新功能上線、重大行為變更、正式釋出），打 semver tag 並推送：
+   - `git tag -a vX.Y.Z -m "..."` → `git push origin vX.Y.Z`
+   - 小修可只 commit，不強制打 tag
+6. 完成後回報：commit hash、訊息、遠端 URL、若有 tag 一併告知
+
+## Commit 訊息風格
+
+```
+feat: short description in English or 繁中
+
+Optional body explaining why.
+```
+
+沿用既有風格，例如：`feat: add Amazon Ads report analysis web service with RAG`
