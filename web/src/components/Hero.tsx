@@ -39,7 +39,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up relative hidden md:block" style={{ animationDelay: "120ms" }}>
+        <div className="animate-fade-up relative w-full md:block" style={{ animationDelay: "120ms" }}>
           <HeroDemo />
         </div>
       </div>
