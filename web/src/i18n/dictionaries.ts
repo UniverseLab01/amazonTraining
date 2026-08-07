@@ -234,6 +234,7 @@ const zhTW: Dictionary = {
     needBackend: "請先啟動分析 API（預設 http://127.0.0.1:8000），並確認已設定 OPENAI_API_KEY。",
     errorPrefix: "分析失敗",
     dropHint: "支援 .xlsx / .xls / .csv",
+    ipQuotaHint: "免費額度依網路 IP 計算，同一 IP 最多 2 次（清除瀏覽器無法重置）。",
   },
   checkout: {
     title: "確認訂閱並付款",
@@ -482,6 +483,7 @@ const zhCN: Dictionary = {
     needBackend: "请先启动分析 API（默认 http://127.0.0.1:8000），并确认已配置 OPENAI_API_KEY。",
     errorPrefix: "分析失败",
     dropHint: "支持 .xlsx / .xls / .csv",
+    ipQuotaHint: "免费额度按网络 IP 计算，同一 IP 最多 2 次（清除浏览器无法重置）。",
   },
   checkout: {
     title: "确认订阅并付款",
@@ -730,6 +732,7 @@ const en: Dictionary = {
     needBackend: "Start the analysis API (default http://127.0.0.1:8000) and set OPENAI_API_KEY.",
     errorPrefix: "Analysis failed",
     dropHint: "Accepts .xlsx / .xls / .csv",
+    ipQuotaHint: "Free quota is limited to 2 analyses per IP (clearing the browser will not reset it).",
   },
   checkout: {
     title: "Confirm & pay",

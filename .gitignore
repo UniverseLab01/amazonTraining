@@ -10,6 +10,8 @@ __pycache__/
 uploads/*
 !uploads/.gitkeep
 data/embeddings_cache/
+data/ip_trial_usage.json
+data/ip_trial_usage.json.tmp
 .DS_Store
 *.xlsx
 *.xls

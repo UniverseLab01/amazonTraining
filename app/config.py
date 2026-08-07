@@ -34,6 +34,7 @@ class Settings(BaseSettings):
 
     upload_dir: str = str(ROOT_DIR / "uploads")
     max_upload_mb: int = 20
+    trial_limit_per_ip: int = 2
 
     @property
     def knowledge_file(self) -> Path:

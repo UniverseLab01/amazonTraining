@@ -109,6 +109,7 @@ export type Dictionary = {
     needBackend: string;
     errorPrefix: string;
     dropHint: string;
+    ipQuotaHint: string;
   };
   checkout: {
     title: string;

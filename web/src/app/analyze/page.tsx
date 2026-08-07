@@ -20,32 +20,61 @@ function readPlanParam(): PlanId | null {
   return null;
 }
 
+async function fetchTrialQuota(): Promise<{ remaining: number; limit: number; allowed: boolean } | null> {
+  try {
+    const res = await fetch(`${getApiBase()}/api/trial-quota`);
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
+}
+
 export default function AnalyzePage() {
   const { t } = useI18n();
-  const [entitlement, setEntitlement] = useState<PlanEntitlement | null>(null);
+  const [entitlement, setEntitlementState] = useState<PlanEntitlement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [goal, setGoal] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
+  const [planId, setPlanId] = useState<PlanId>("trial");
 
   useEffect(() => {
     const param = readPlanParam();
-    if (param === "trial") {
-      setEntitlement(activatePlan("trial"));
-      return;
-    }
-    if (param === "starter" || param === "pro") {
-      // Paid plans should come from checkout; if deep-linked without pay, send to checkout
-      const current = getEntitlement();
-      if (!current || current.id !== param) {
-        window.location.replace(`/checkout/?plan=${param}`);
+    async function boot() {
+      if (param === "starter" || param === "pro") {
+        const current = getEntitlement();
+        if (!current || current.id !== param) {
+          window.location.replace(`/checkout/?plan=${param}`);
+          return;
+        }
+        setPlanId(param);
+        setEntitlementState(current);
         return;
       }
-      setEntitlement(current);
-      return;
+
+      // trial (default): sync remaining from server IP quota
+      setPlanId("trial");
+      activatePlan("trial");
+      const quota = await fetchTrialQuota();
+      if (quota) {
+        const synced: PlanEntitlement = {
+          id: "trial",
+          quota: quota.limit,
+          remaining: quota.remaining,
+          activatedAt: new Date().toISOString(),
+        };
+        // keep local mirror in sync with server
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem("ul-plan-entitlement", JSON.stringify(synced));
+        }
+        setEntitlementState(synced);
+      } else {
+        setEntitlementState(activatePlan("trial"));
+      }
     }
-    setEntitlement(getEntitlement());
+    void boot();
   }, []);
 
   const canRun = useMemo(
@@ -64,6 +93,7 @@ export default function AnalyzePage() {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("goal", goal);
+    fd.append("plan", planId);
 
     try {
       const res = await fetch(`${getApiBase()}/api/analyze`, {
@@ -75,8 +105,19 @@ export default function AnalyzePage() {
         const detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data);
         throw new Error(detail || `${res.status}`);
       }
-      const next = consumeOne();
-      setEntitlement(next);
+
+      if (planId === "trial" && typeof data.trial_remaining === "number") {
+        const synced: PlanEntitlement = {
+          id: "trial",
+          quota: typeof data.trial_limit === "number" ? data.trial_limit : entitlement.quota,
+          remaining: data.trial_remaining,
+          activatedAt: entitlement.activatedAt,
+        };
+        window.localStorage.setItem("ul-plan-entitlement", JSON.stringify(synced));
+        setEntitlementState(synced);
+      } else {
+        setEntitlementState(consumeOne());
+      }
       setResult(data.advice_markdown || "");
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -84,6 +125,18 @@ export default function AnalyzePage() {
         setError(`${t.analyze.errorPrefix}：${t.analyze.needBackend}`);
       } else {
         setError(`${t.analyze.errorPrefix}：${msg}`);
+      }
+      // refresh trial quota after 429
+      if (planId === "trial") {
+        const quota = await fetchTrialQuota();
+        if (quota) {
+          setEntitlementState({
+            id: "trial",
+            quota: quota.limit,
+            remaining: quota.remaining,
+            activatedAt: new Date().toISOString(),
+          });
+        }
       }
     } finally {
       setLoading(false);
@@ -111,6 +164,9 @@ export default function AnalyzePage() {
           {t.analyze.title}
         </h1>
         <p className="mt-3 text-[15px] text-mist-300">{t.analyze.subtitle}</p>
+        {planId === "trial" ? (
+          <p className="mt-2 text-[12px] text-mist-500">{t.analyze.ipQuotaHint}</p>
+        ) : null}
 
         <div className="mt-6 flex flex-wrap items-center gap-3 text-[13px] text-mist-400">
           <span>

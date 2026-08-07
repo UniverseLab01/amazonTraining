@@ -12,12 +12,18 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from app.config import ROOT_DIR, get_settings
+from app.services.ip_quota import (
+    assert_trial_available,
+    consume_trial,
+    get_client_ip,
+    trial_status,
+)
 from app.services.llm_analyzer import AdsAnalyzer
 from app.services.report_parser import parse_uploaded_report
 
@@ -71,6 +77,16 @@ class AnalyzeResponse(BaseModel):
     model: str
     retrieved_sources: List[Dict[str, Any]] = Field(default_factory=list)
     summary: Optional[Dict[str, Any]] = None
+    plan: str = "trial"
+    trial_remaining: Optional[int] = None
+    trial_limit: Optional[int] = None
+
+
+class TrialQuotaResponse(BaseModel):
+    limit: int
+    used: int
+    remaining: int
+    allowed: bool
 
 
 def _get_analyzer() -> AdsAnalyzer:
@@ -197,10 +213,25 @@ def health():
     }
 
 
+@app.get("/api/trial-quota", response_model=TrialQuotaResponse)
+def get_trial_quota(request: Request):
+    """查詢目前 IP 剩餘免費次數。"""
+    ip = get_client_ip({k.lower(): v for k, v in request.headers.items()}, request.client.host if request.client else "unknown")
+    status = trial_status(ip)
+    return TrialQuotaResponse(
+        limit=int(status["limit"]),
+        used=int(status["used"]),
+        remaining=int(status["remaining"]),
+        allowed=bool(status["allowed"]),
+    )
+
+
 @app.post("/api/analyze", response_model=AnalyzeResponse)
 async def analyze_report(
+    request: Request,
     file: UploadFile = File(..., description="Amazon Ads 報表 Excel/CSV"),
     goal: str = Form("", description="客戶優化目標"),
+    plan: str = Form("trial", description="trial | starter | pro"),
 ):
     settings = get_settings()
     if not settings.has_valid_api_key():
@@ -212,6 +243,23 @@ async def analyze_report(
                 "取得金鑰：https://platform.openai.com/account/api-keys"
             ),
         )
+
+    plan_key = (plan or "trial").strip().lower()
+    if plan_key not in {"trial", "starter", "pro"}:
+        raise HTTPException(status_code=400, detail="plan 僅支援 trial / starter / pro")
+
+    ip = get_client_ip(
+        {k.lower(): v for k, v in request.headers.items()},
+        request.client.host if request.client else "unknown",
+    )
+
+    # 免費方案：後端依 IP 強制上限（預設 2 次）；付費方案暫不扣 IP（之後接金流 token）
+    trial_meta: Optional[dict] = None
+    if plan_key == "trial":
+        try:
+            assert_trial_available(ip)
+        except PermissionError as e:
+            raise HTTPException(status_code=429, detail=str(e)) from e
 
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_SUFFIX:
@@ -250,7 +298,20 @@ async def analyze_report(
         logger.exception("LLM 分析失敗")
         raise HTTPException(status_code=502, detail=f"分析失敗: {e}") from e
 
-    return AnalyzeResponse(**result)
+    if plan_key == "trial":
+        try:
+            trial_meta = consume_trial(ip)
+        except PermissionError as e:
+            # 分析已完成但額度競態用盡：仍回傳結果，並標示剩餘 0
+            logger.warning("trial consume race: %s", e)
+            trial_meta = trial_status(ip)
+
+    return AnalyzeResponse(
+        **result,
+        plan=plan_key,
+        trial_remaining=int(trial_meta["remaining"]) if trial_meta else None,
+        trial_limit=int(trial_meta["limit"]) if trial_meta else None,
+    )
 
 
 if __name__ == "__main__":
