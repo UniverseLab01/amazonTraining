@@ -189,31 +189,15 @@ const zhTW: Dictionary = {
   },
   faq: {
     eyebrow: "常見問題",
-    title: "付款、隱私與產品差異。",
+    title: "收費與產品差異。",
     items: [
       {
-        q: "大陸賣家能用嗎？可以用微信公眾號打開嗎？",
-        a: "可以。微信公眾號可外連本站 HTTPS 網址；站內有簡體中文，微信內建瀏覽器可瀏覽與試用。跨境賣家工作室通常已有出境網路。若家用寬頻打不開，請改用可訪問國際網站的網路。完成付款時，建議用系統瀏覽器打開結帳頁（MoR 金流在微信內可能受限）。目前不提供境內備案域名與微信支付。",
-      },
-      {
-        q: "台灣、大陸、全球怎麼付費？",
-        a: "全球統一 USD，經 Lemon Squeezy 或 Paddle（Merchant of Record）收國際信用卡／部分 Apple Pay。大陸賣家請用境外卡（Visa／Mastercard 等）。暫無微信支付、支付寶。稅務由 MoR 代處理，個人階段即可對全球收款。",
-      },
-      {
-        q: "你們和 Amazon 官方是什麼關係？",
-        a: "無關。Universe Lab 是獨立產品，不代表 Amazon、亦非官方合作或認證。品牌介紹說的是團隊在亞馬遜廣告生態一線操盤累積的方法論，不會披露任何雇主名稱或保密資訊。",
-      },
-      {
-        q: "目前沒有公司，這樣公開收款合法嗎？",
-        a: "公開網站本身不要求先設公司。全球向消費者收款，我們走 MoR（Lemon Squeezy／Paddle）代銷售與代報稅，避免個人直接當跨境商戶。台灣若經常性營收，建議下一步登記工作室或有限公司以便開發票與責任隔離；要做微信支付／ICP 備案才需要中國境內主體。詳見使用條款。",
-      },
-      {
-        q: "上傳的廣告報表會被拿去訓練模型嗎？",
-        a: "預設用於當次分析與維持服務所需的最小處理。我們不會把你的帳戶報表對外販售；資料保留與刪除機制見隱私權條款。",
+        q: "收費模式？",
+        a: "全球統一以 USD 計價，經 Lemon Squeezy 或 Paddle（Merchant of Record）收取國際信用卡／部分 Apple Pay。大陸賣家請使用境外卡（Visa／Mastercard 等）。暫不支援微信支付、支付寶。",
       },
       {
         q: "這跟直接把報表貼給 ChatGPT 有什麼不同？",
-        a: "差異在方法論來源與輸出紀律。Agent 被約束成必須輸出可上後台執行的 SOP（點名關鍵字、出價%、暫停、否定詞），而不是通用模型的空泛建議。",
+        a: "差異在分析來源與輸出邏輯。Agent 來自團隊十五年服務 Amazon 賣家廣告生態的第一線操盤經驗，輸出可直接執行的 SOP，而非通用模型的廣泛建議。",
       },
       {
         q: "免費體驗之後如何升級？",
@@ -488,31 +472,15 @@ const zhCN: Dictionary = {
   },
   faq: {
     eyebrow: "常见问题",
-    title: "付款、隐私与产品差异。",
+    title: "收费与产品差异。",
     items: [
       {
-        q: "大陆卖家能用吗？可以用微信公众号打开吗？",
-        a: "可以。微信公众号可外链本站 HTTPS 网址；站内有简体中文，微信内置浏览器可浏览与试用。跨境卖家工作室通常已有出境网络。若家用宽带打不开，请改用可访问国际网站的网络。完成付款时，建议用系统浏览器打开结账页（MoR 金流在微信内可能受限）。目前不提供境内备案域名与微信支付。",
-      },
-      {
-        q: "台湾、大陆、全球怎么付费？",
-        a: "全球统一 USD，经 Lemon Squeezy 或 Paddle（Merchant of Record）收国际信用卡／部分 Apple Pay。大陆卖家请用境外卡（Visa／Mastercard 等）。暂无微信支付、支付宝。税务由 MoR 代处理，个人阶段即可对全球收款。",
-      },
-      {
-        q: "你们和 Amazon 官方是什么关系？",
-        a: "无关。Universe Lab 是独立产品，不代表 Amazon、亦非官方合作或认证。品牌介绍说的是团队在亚马逊广告生态一线操盘积累的方法论，不会披露任何雇主名称或保密信息。",
-      },
-      {
-        q: "目前没有公司，这样公开收款合法吗？",
-        a: "公开网站本身不要求先设公司。全球向消费者收款，我们走 MoR（Lemon Squeezy／Paddle）代销售与代报税，避免个人直接当跨境商户。台湾若经常性营收，建议下一步登记工作室或有限公司以便开发票与责任隔离；要做微信支付／ICP 备案才需要中国境内主体。详见使用条款。",
-      },
-      {
-        q: "上传的广告报表会被拿去训练模型吗？",
-        a: "默认用于当次分析与维持服务所需的最小处理。我们不会把你的账户报表对外贩售；数据保留与删除机制见隐私权条款。",
+        q: "收费模式？",
+        a: "全球统一以 USD 计价，经 Lemon Squeezy 或 Paddle（Merchant of Record）收取国际信用卡／部分 Apple Pay。大陆卖家请使用境外卡（Visa／Mastercard 等）。暂不支持微信支付、支付宝。",
       },
       {
         q: "这跟直接把报表贴给 ChatGPT 有什么不同？",
-        a: "差异在方法论来源与输出纪律。Agent 被约束成必须输出可上后台执行的 SOP（点名关键词、出价%、暂停、否定词），而不是通用模型的空泛建议。",
+        a: "差异在分析来源与输出逻辑。Agent 来自团队十五年服务 Amazon 卖家广告生态的第一线操盘经验，输出可直接执行的 SOP，而非通用模型的广泛建议。",
       },
       {
         q: "免费体验之后如何升级？",
@@ -787,31 +755,15 @@ const en: Dictionary = {
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Payments, privacy, and product difference.",
+    title: "Pricing and product difference.",
     items: [
       {
-        q: "Can mainland China sellers use this? Can a WeChat OA link here?",
-        a: "Yes. A WeChat official account can link to this HTTPS site. Simplified Chinese is available; WeChat’s in-app browser can browse and try the product. Cross-border seller studios usually already have outbound internet. If home broadband cannot reach international CDN/API, switch networks. For checkout, open in the system browser—MoR payments often fail inside WeChat. We do not offer an ICP-filed China domain or WeChat Pay yet.",
-      },
-      {
-        q: "How do TW, CN, and global customers pay?",
-        a: "One USD price via Lemon Squeezy or Paddle (Merchant of Record) with international cards / some Apple Pay. Mainland sellers should use an overseas Visa/Mastercard. No WeChat Pay or Alipay yet. MoR handles tax, so an individual operator can sell globally.",
-      },
-      {
-        q: "Are you affiliated with Amazon?",
-        a: "No. Universe Lab is independent—not an Amazon product, partner, or certification. Brand copy refers to team experience accumulated in the Amazon ads ecosystem. We do not name former employers or disclose confidential information.",
-      },
-      {
-        q: "Is it legal to sell publicly without a company?",
-        a: "A public website does not require incorporating first. For consumer payments worldwide we use a MoR (Lemon Squeezy/Paddle) as the seller of record. In Taiwan, if revenue becomes regular, register a studio or limited company for invoices and liability. WeChat Pay / ICP filing needs a China entity. See Terms.",
-      },
-      {
-        q: "Will my ads reports train your models?",
-        a: "Data is processed to deliver your analysis and operate the service. We do not sell your account reports. Retention and deletion are covered in the Privacy Policy.",
+        q: "What’s the pricing model?",
+        a: "One global USD price, collected via Lemon Squeezy or Paddle (Merchant of Record) with international cards / some Apple Pay. Mainland sellers should use an overseas Visa or Mastercard. WeChat Pay and Alipay are not available yet.",
       },
       {
         q: "How is this different from pasting into ChatGPT?",
-        a: "Playbook source and output discipline. The Agent must emit console-ready SOPs (named terms, bid %, pauses, negatives), not generic advice.",
+        a: "The difference is the source of analysis and the output logic. The Agent is built from the team’s 15 years on the Amazon seller ads front line, and it ships executable SOPs—not generic model advice.",
       },
       {
         q: "How do I upgrade after the free trial?",
