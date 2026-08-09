@@ -2,6 +2,7 @@
 
 /** Not mounted on the homepage yet. Flip `live` in `@/lib/catalog` then render <Agents />. */
 
+import { SectionTitle } from "@/components/SectionTitle";
 import { AGENTS } from "@/lib/catalog";
 import { useI18n } from "@/i18n/context";
 
@@ -12,9 +13,7 @@ export function Agents() {
     <section id="agents" className="scroll-mt-24 border-t border-white/8 py-20 md:py-28">
       <div className="mx-auto max-w-content safe-px">
         <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.agents.eyebrow}</p>
-        <h2 className="keep-phrase mt-4 font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
-          {t.agents.title}
-        </h2>
+        <SectionTitle>{t.agents.title}</SectionTitle>
         <p className="mt-5 max-w-xl text-[15px] text-mist-300">{t.agents.lead}</p>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3">

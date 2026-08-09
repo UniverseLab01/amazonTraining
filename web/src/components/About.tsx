@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/SectionTitle";
 import { useI18n } from "@/i18n/context";
 
 export function About() {
@@ -9,7 +10,7 @@ export function About() {
     <section id="about" className="scroll-mt-24 bg-[#0b0b0d] py-20 md:py-28">
       <div className="mx-auto max-w-content safe-px">
         <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.about.eyebrow}</p>
-        <h2 className="line-single mt-4 font-display font-semibold text-mist-50">{t.about.title}</h2>
+        <SectionTitle>{t.about.title}</SectionTitle>
         <p className="keep-phrase mt-6 max-w-2xl text-[15px] leading-relaxed text-mist-300 md:text-[17px]">
           {t.about.lead}
         </p>

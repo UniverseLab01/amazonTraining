@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionTitle } from "@/components/SectionTitle";
 import { useI18n } from "@/i18n/context";
 
 export function FAQ() {
@@ -11,9 +12,7 @@ export function FAQ() {
     <section id="faq" className="scroll-mt-24 py-20 md:py-28">
       <div className="mx-auto max-w-content safe-px">
         <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.faq.eyebrow}</p>
-        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
-          {t.faq.title}
-        </h2>
+        <SectionTitle>{t.faq.title}</SectionTitle>
         <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {t.faq.items.map((item, index) => {
             const isOpen = open === index;

@@ -49,7 +49,7 @@ const zhTW: Dictionary = {
   },
   about: {
     eyebrow: "為什麼是 Universe Lab",
-    title: "由超過 15 年 Amazon 官方實戰經驗訓練而成的 AI Agent。",
+    title: "15 年 Amazon 官方實戰經驗訓練而成的 AI Agent。",
     lead: "Universe Lab 的底層方法論，來自團隊長期服務 Amazon 廣告生態、陪伴品牌與賣家打穿亞太與歐美市場的第一線操盤經驗。我們把官方訓練邏輯、帳戶健檢框架與高階投手判斷，固化成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。",
     stats: [
       { value: "15+ yrs", label: "Amazon 官方相關實戰累積" },
@@ -90,7 +90,7 @@ const zhTW: Dictionary = {
   },
   cases: {
     eyebrow: "實戰案例",
-    title: "從原始廣告報表，到運營可直接執行的 SOP。",
+    title: "原始廣告報表到運營可直接執行的 SOP。",
     lead: "左側模擬賣家常見的搜尋詞報表；右側是 Agent 產出、可複製到後台的操作步驟。",
     beforeTitle: "Before｜廣告報表示意",
     afterTitle: "After｜運營執行 SOP",
@@ -150,7 +150,7 @@ const zhTW: Dictionary = {
   },
   pricing: {
     eyebrow: "方案價格",
-    title: "全球統一定價，全部以美金（USD）計價。",
+    title: "全球統一定價以美金（USD）計價。",
     lead: "不分地區、不做匯率差價。你看到的美金價格，就是全球一致的結帳基準。",
     currencyNote: "Currency: USD only · Global uniform pricing",
     payNote:
@@ -189,7 +189,7 @@ const zhTW: Dictionary = {
   },
   faq: {
     eyebrow: "常見問題",
-    title: "付款、大陸訪問、品牌與合規。",
+    title: "付款、隱私與產品差異。",
     items: [
       {
         q: "大陸賣家能用嗎？可以用微信公眾號打開嗎？",
@@ -223,7 +223,7 @@ const zhTW: Dictionary = {
   },
   contact: {
     eyebrow: "聯絡與顧問",
-    title: "需要企業方案或顧問諮詢？",
+    title: "企業方案或顧問諮詢。",
     lead: "來信告訴我們你的站點、品類與每月廣告花費，我們會回覆合適的導入方式。",
     emailLabel: "聯絡信箱",
     email: "universelab01@gmail.com",
@@ -348,7 +348,7 @@ const zhCN: Dictionary = {
   },
   about: {
     eyebrow: "为何是 Universe Lab",
-    title: "由超过 15 年 Amazon 官方实战经验训练而成的 AI Agent。",
+    title: "15 年 Amazon 官方实战经验训练而成的 AI Agent。",
     lead: "Universe Lab 的底层方法论，来自团队长期服务 Amazon 广告生态、陪伴品牌与卖家打穿亚太与欧美市场的一线操盘经验。我们把官方训练逻辑、账户体检框架与高阶投手判断，固化成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。",
     stats: [
       { value: "15+ yrs", label: "Amazon 官方相关实战积累" },
@@ -389,7 +389,7 @@ const zhCN: Dictionary = {
   },
   cases: {
     eyebrow: "实战案例",
-    title: "从原始广告报表，到运营可直接执行的 SOP。",
+    title: "原始广告报表到运营可直接执行的 SOP。",
     lead: "左侧模拟卖家常见的搜索词报表；右侧是 Agent 产出、可复制到后台的操作步骤。",
     beforeTitle: "Before｜广告报表示意",
     afterTitle: "After｜运营执行 SOP",
@@ -449,7 +449,7 @@ const zhCN: Dictionary = {
   },
   pricing: {
     eyebrow: "套餐价格",
-    title: "全球统一定价，全部以美元（USD）计价。",
+    title: "全球统一定价以美元（USD）计价。",
     lead: "不分地区、不做汇率差价。你看到的美元价格，就是全球一致的结算基准。",
     currencyNote: "Currency: USD only · Global uniform pricing",
     payNote:
@@ -488,7 +488,7 @@ const zhCN: Dictionary = {
   },
   faq: {
     eyebrow: "常见问题",
-    title: "付款、大陆访问、品牌与合规。",
+    title: "付款、隐私与产品差异。",
     items: [
       {
         q: "大陆卖家能用吗？可以用微信公众号打开吗？",
@@ -522,7 +522,7 @@ const zhCN: Dictionary = {
   },
   contact: {
     eyebrow: "联系与顾问",
-    title: "需要企业方案或顾问咨询？",
+    title: "企业方案或顾问咨询。",
     lead: "来信告诉我们你的站点、品类与每月广告花费，我们会回复合适的导入方式。",
     emailLabel: "联系邮箱",
     email: "universelab01@gmail.com",
@@ -647,7 +647,7 @@ const en: Dictionary = {
   },
   about: {
     eyebrow: "Why Universe Lab",
-    title: "An AI Agent trained on 15+ years of Amazon official operating practice.",
+    title: "An AI Agent trained on 15 years of Amazon operating practice.",
     lead: "Universe Lab’s decision engine is built from long-form work inside the Amazon ads ecosystem—supporting brands and sellers across APAC and Western marketplaces. We encode official training logic, account-review frameworks, and senior trader judgment into a repeatable system: not a model that chats, but an operating brain that issues orders.",
     stats: [
       { value: "15+ yrs", label: "Amazon official operating depth" },
@@ -688,7 +688,7 @@ const en: Dictionary = {
   },
   cases: {
     eyebrow: "Case study",
-    title: "From raw ads export to an operator-ready SOP.",
+    title: "From raw ads reports to operator-ready SOPs.",
     lead: "Left: a realistic search-term report mock. Right: steps your trader can paste into today’s checklist.",
     beforeTitle: "Before | Report mock",
     afterTitle: "After | Operator SOP",
@@ -748,7 +748,7 @@ const en: Dictionary = {
   },
   pricing: {
     eyebrow: "Pricing",
-    title: "One global price list. USD only.",
+    title: "One global price in USD.",
     lead: "No regional FX games. The USD price you see is the global checkout baseline.",
     currencyNote: "Currency: USD only · Global uniform pricing",
     payNote:
@@ -787,7 +787,7 @@ const en: Dictionary = {
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Payments, China access, brand, and compliance.",
+    title: "Payments, privacy, and product difference.",
     items: [
       {
         q: "Can mainland China sellers use this? Can a WeChat OA link here?",
@@ -821,7 +821,7 @@ const en: Dictionary = {
   },
   contact: {
     eyebrow: "Contact & advisory",
-    title: "Need enterprise or advisory?",
+    title: "Enterprise plans or advisory.",
     lead: "Email your marketplace, category, and monthly ads spend—we'll reply with a fit path.",
     emailLabel: "Email",
     email: "universelab01@gmail.com",

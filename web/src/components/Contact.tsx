@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/SectionTitle";
 import { useI18n } from "@/i18n/context";
 
 export function Contact() {
@@ -9,9 +10,7 @@ export function Contact() {
     <section id="contact" className="scroll-mt-24 border-t border-white/8 py-20 md:py-28">
       <div className="mx-auto max-w-content safe-px">
         <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.contact.eyebrow}</p>
-        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
-          {t.contact.title}
-        </h2>
+        <SectionTitle>{t.contact.title}</SectionTitle>
         <p className="mt-5 max-w-xl text-[15px] text-mist-300">{t.contact.lead}</p>
 
         <div className="mt-10 border-t border-white/10 pt-8">

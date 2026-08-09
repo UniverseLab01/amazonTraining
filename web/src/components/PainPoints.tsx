@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/SectionTitle";
 import { useI18n } from "@/i18n/context";
 
 export function PainPoints() {
@@ -9,9 +10,7 @@ export function PainPoints() {
     <section id="pain" className="scroll-mt-24 border-t border-white/8 py-20 md:py-28">
       <div className="mx-auto max-w-content safe-px">
         <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.pain.eyebrow}</p>
-        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
-          {t.pain.title}
-        </h2>
+        <SectionTitle>{t.pain.title}</SectionTitle>
         <div className="mt-14 grid gap-10 sm:grid-cols-2">
           {t.pain.items.map((item, i) => (
             <div key={item.title} className="border-t border-white/10 pt-6">
