@@ -31,7 +31,7 @@ function adviceFor(locale: string): AdviceBlock[] {
       },
       {
         title: "【战略思维】",
-        body: "Broad 过度进攻、否定词不足，Exact 未承接潜力搜索词。",
+        body: "Broad 进攻过猛、否定词不够，Exact 没有承接潜力搜索词。",
       },
       {
         title: "【即刻执行 SOP】",
@@ -43,15 +43,15 @@ function adviceFor(locale: string): AdviceBlock[] {
     return [
       {
         title: "[Core Diagnosis]",
-        body: "Fatal bottleneck: Broad/competitor terms drain budget; account ACOS 47.3%.",
+        body: "Account bottleneck: Broad and competitor terms are eating budget. Account ACOS is 47.3%.",
       },
       {
         title: "[Attribution]",
-        body: "cheap headphones ACOS 237%; sony wf-1000 & best earbuds 2024 spend with zero orders.",
+        body: "cheap headphones ACOS 237%; sony wf-1000 and best earbuds 2024 have spend with zero orders.",
       },
       {
         title: "[Strategy]",
-        body: "Over-aggressive Broad, weak negatives; Exact not harvesting winners.",
+        body: "Broad is too aggressive, negatives are thin, and Exact isn’t harvesting winning terms.",
       },
       {
         title: "[Immediate SOP]",
@@ -70,7 +70,7 @@ function adviceFor(locale: string): AdviceBlock[] {
     },
     {
       title: "【戰略思維】",
-      body: "Broad 過度進攻、否定詞不足，Exact 未承接潛力搜尋詞。",
+      body: "Broad 進攻過猛、否定詞不夠，Exact 沒有承接潛力搜尋詞。",
     },
     {
       title: "【即刻執行 SOP】",
@@ -105,7 +105,7 @@ export function HeroDemo() {
         pickerTitle: "选择报表",
         onlyFile: "仅显示可上传报表",
         remaining: "剩余 2 / 2",
-        resultTitle: "分析结果建议",
+        resultTitle: "分析结果",
         noFile: "尚未选择文件",
         footerResult: "已产出可执行 SOP",
       };
@@ -118,9 +118,9 @@ export function HeroDemo() {
         submit: "Run analysis",
         analyzing: "Analyzing…",
         pickerTitle: "Choose report",
-        onlyFile: "Reports only",
+        onlyFile: "Ads reports only",
         remaining: "2 / 2 left",
-        resultTitle: "Analysis recommendations",
+        resultTitle: "Analysis result",
         noFile: "No file selected",
         footerResult: "Executable SOP ready",
       };
@@ -134,7 +134,7 @@ export function HeroDemo() {
       pickerTitle: "選擇報表",
       onlyFile: "僅顯示可上傳報表",
       remaining: "剩餘 2 / 2",
-      resultTitle: "分析結果建議",
+      resultTitle: "分析結果",
       noFile: "尚未選擇檔案",
       footerResult: "已產出可執行 SOP",
     };

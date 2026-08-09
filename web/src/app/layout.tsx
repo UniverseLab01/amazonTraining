@@ -20,7 +20,7 @@ const body = Manrope({
 export const metadata: Metadata = {
   title: "Universe Lab｜AI 亞馬遜廣告優化 Agent",
   description:
-    "由超過 15 年 Amazon 官方實戰經驗訓練的 AI Agent，一眼看穿無效 ACOS，直接輸出可上後台執行的 SOP。",
+    "以超過 15 年 Amazon 官方實戰經驗訓練的 AI Agent，一眼看出無效 ACOS，直接給出可上後台執行的 SOP。",
   icons: { icon: "/favicon.ico" },
   formatDetection: { telephone: false, email: false, address: false },
   other: {
