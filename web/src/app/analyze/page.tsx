@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { WeChatBanner } from "@/components/WeChatBanner";
 import { useI18n } from "@/i18n/context";
 import {
   activatePlan,
@@ -144,9 +145,10 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-950">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex h-16 max-w-content items-center justify-between px-5 md:px-8">
+    <div className="min-h-screen bg-black">
+      <header className="border-b border-white/10 pt-[env(safe-area-inset-top)]">
+        <WeChatBanner />
+        <div className="mx-auto flex h-12 max-w-content items-center justify-between safe-px md:h-14">
           <Link href="/" className="font-display text-[15px] font-semibold tracking-[0.04em] text-mist-50">
             Universe Lab
           </Link>
@@ -159,8 +161,8 @@ export default function AnalyzePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-5 py-12 md:px-8 md:py-16">
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50">
+      <main className="mx-auto max-w-3xl py-10 safe-px md:py-16">
+        <h1 className="keep-phrase font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.analyze.title}
         </h1>
         <p className="mt-3 text-[15px] text-mist-300">{t.analyze.subtitle}</p>
@@ -183,7 +185,7 @@ export default function AnalyzePage() {
         </div>
 
         {!entitlement || entitlement.remaining <= 0 ? (
-          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <div className="mt-8 rounded-[20px] border border-white/10 bg-[#111113] p-5 md:p-6">
             <p className="text-mist-200">{t.analyze.noQuota}</p>
             <Link
               href="/#pricing"
@@ -193,7 +195,7 @@ export default function AnalyzePage() {
             </Link>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <form onSubmit={onSubmit} className="mt-8 space-y-5 rounded-[20px] border border-white/10 bg-[#111113] p-5 md:p-6">
             <div>
               <label className="text-[13px] text-mist-400">{t.analyze.uploadLabel}</label>
               <input
@@ -228,7 +230,7 @@ export default function AnalyzePage() {
         {error ? <p className="mt-6 text-sm text-red-300">{error}</p> : null}
 
         {result ? (
-          <section className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <section className="mt-10 rounded-[20px] border border-white/10 bg-[#111113] p-5 md:p-6">
             <h2 className="text-lg text-mist-50">{t.analyze.resultTitle}</h2>
             <pre className="mt-4 whitespace-pre-wrap font-sans text-[14px] leading-relaxed text-mist-200">
               {result}

@@ -53,8 +53,8 @@ const zhTW: Dictionary = {
     lead: "Universe Lab 的底層方法論，來自團隊長期服務 Amazon 廣告生態、陪伴品牌與賣家打穿亞太與歐美市場的第一線操盤經驗。我們把官方訓練邏輯、帳戶健檢框架與高階投手判斷，固化成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。",
     stats: [
       { value: "15+ yrs", label: "Amazon 官方相關實戰累積" },
-      { value: "$500M+", label: "服務客戶累計營業額量級" },
-      { value: "$80M+", label: "經手廣告營收操盤量級" },
+      { value: "$1B+", label: "累計操盤營業額量級" },
+      { value: "$200M+", label: "經手廣告營收操盤量級" },
       { value: "APAC → Global", label: "橫跨亞太與歐美站點經驗" },
     ],
     points: [
@@ -352,8 +352,8 @@ const zhCN: Dictionary = {
     lead: "Universe Lab 的底层方法论，来自团队长期服务 Amazon 广告生态、陪伴品牌与卖家打穿亚太与欧美市场的一线操盘经验。我们把官方训练逻辑、账户体检框架与高阶投手判断，固化成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。",
     stats: [
       { value: "15+ yrs", label: "Amazon 官方相关实战积累" },
-      { value: "$500M+", label: "服务客户累计营业额量级" },
-      { value: "$80M+", label: "经手广告营收操盘量级" },
+      { value: "$1B+", label: "累计操盘营业额量级" },
+      { value: "$200M+", label: "经手广告营收操盘量级" },
       { value: "APAC → Global", label: "横跨亚太与欧美站点经验" },
     ],
     points: [
@@ -651,8 +651,8 @@ const en: Dictionary = {
     lead: "Universe Lab’s decision engine is built from long-form work inside the Amazon ads ecosystem—supporting brands and sellers across APAC and Western marketplaces. We encode official training logic, account-review frameworks, and senior trader judgment into a repeatable system: not a model that chats, but an operating brain that issues orders.",
     stats: [
       { value: "15+ yrs", label: "Amazon official operating depth" },
-      { value: "$500M+", label: "Client GMV scale supported" },
-      { value: "$80M+", label: "Ads revenue operated" },
+      { value: "$1B+", label: "GMV operated (cumulative)" },
+      { value: "$200M+", label: "Ads revenue operated" },
       { value: "APAC → Global", label: "Marketplace coverage" },
     ],
     points: [

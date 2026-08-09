@@ -8,17 +8,17 @@ export default function PrivacyPage() {
   const { t } = useI18n();
 
   return (
-    <div className="min-h-screen bg-ink-950">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex h-16 max-w-content items-center justify-between px-5 md:px-8">
+    <div className="min-h-screen bg-black">
+      <header className="border-b border-white/10 pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-12 max-w-content items-center justify-between safe-px md:h-14">
           <Link href="/" className="font-display text-[15px] font-semibold tracking-[0.04em] text-mist-50">
             Universe Lab
           </Link>
           <LanguageSwitcher />
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-5 py-16 md:px-8">
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50">
+      <main className="mx-auto max-w-3xl py-14 safe-px md:py-16">
+        <h1 className="keep-phrase font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.privacyPage.title}
         </h1>
         <p className="mt-3 text-sm text-mist-400">{t.privacyPage.updated}</p>

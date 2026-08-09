@@ -6,16 +6,16 @@ export function CaseStudy() {
   const { t } = useI18n();
 
   return (
-    <section id="cases" className="scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-content px-5 md:px-8">
-        <p className="text-[12px] uppercase tracking-[0.22em] text-mist-400">{t.cases.eyebrow}</p>
-        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50 md:text-4xl">
+    <section id="cases" className="scroll-mt-24 py-20 md:py-28">
+      <div className="mx-auto max-w-content safe-px">
+        <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.cases.eyebrow}</p>
+        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.cases.title}
         </h2>
         <p className="mt-5 max-w-xl text-[15px] text-mist-300">{t.cases.lead}</p>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c]">
+          <div className="overflow-hidden rounded-[20px] border border-white/10 bg-[#0b0b0c]">
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
               <p className="text-[12px] text-mist-400">{t.cases.beforeTitle}</p>
               <p className="font-mono text-[10px] text-mist-500">SP_Search_Term.xlsx</p>
@@ -51,7 +51,7 @@ export function CaseStudy() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-white/[0.07] to-white/[0.02] shadow-glass backdrop-blur-md">
+          <div className="overflow-hidden rounded-[20px] border border-white/12 bg-[#111113]">
             <div className="border-b border-white/10 px-5 py-3 text-[12px] text-mist-200">
               {t.cases.afterTitle}
             </div>

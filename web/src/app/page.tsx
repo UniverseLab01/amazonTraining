@@ -28,7 +28,7 @@ export default function HomePage() {
         <Hero />
         <PainPoints />
         <About />
-        {/* Mount <Agents /> + nav #agents when adding sourcing / market agents. */}
+        {/* Future: mount <Agents /> when catalog.AGENTS has more live items. Content: catalog.CONTENT_SECTIONS. */}
         <CaseStudy />
         <Pricing />
         <FAQ />

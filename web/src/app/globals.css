@@ -4,42 +4,75 @@
 
 :root {
   color-scheme: dark;
-  --bg: #050505;
+  --bg: #000000;
   --fg: #f5f5f7;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100%;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-body), "PingFang TC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-body), "PingFang TC", "PingFang SC", "Noto Sans TC", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
 
 ::selection {
   background: rgba(245, 245, 247, 0.18);
 }
 
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 .hero-plane {
-  background:
-    radial-gradient(900px 520px at 78% 18%, rgba(255, 255, 255, 0.09), transparent 60%),
-    radial-gradient(700px 480px at 12% 80%, rgba(160, 160, 170, 0.08), transparent 55%),
-    linear-gradient(160deg, #0c0c0e 0%, #050505 48%, #101014 100%);
+  background: #000000;
 }
 
 .glass-panel {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 247, 0.12);
+  background: rgba(22, 22, 24, 0.92);
 }
 
 .border-white\/8 {
   border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Keep a heading on one line across phone → desktop (WeChat webview ~360px). */
+.line-single {
+  white-space: nowrap;
+  font-size: clamp(12px, calc((100vw - 2.5rem) / 26.5), 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.keep-phrase {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.safe-px {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 768px) {
+  .safe-px {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
 }

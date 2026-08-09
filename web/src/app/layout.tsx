@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Manrope } from "next/font/google";
 import { I18nProvider } from "@/i18n/context";
 import "./globals.css";
@@ -20,14 +20,26 @@ const body = Manrope({
 export const metadata: Metadata = {
   title: "Universe Lab｜AI 亞馬遜廣告優化 Agent",
   description:
-    "由團隊在亞馬遜廣告生態一線操盤累積的方法論所訓練的 AI Agent。獨立產品，與 Amazon 無關。一眼看穿無效 ACOS，輸出可執行 SOP。",
+    "由超過 15 年 Amazon 官方實戰經驗訓練的 AI Agent，一眼看穿無效 ACOS，直接輸出可上後台執行的 SOP。",
   icons: { icon: "/favicon.ico" },
+  formatDetection: { telephone: false, email: false, address: false },
+  other: {
+    "x-dns-prefetch-control": "on",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-TW" className={`${display.variable} ${body.variable}`}>
-      <body className="bg-ink-950 text-mist-50 antialiased">
+      <body className="bg-black text-mist-50 antialiased">
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

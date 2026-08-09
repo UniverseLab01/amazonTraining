@@ -19,7 +19,7 @@ export function LanguageSwitcher() {
             key={item.code}
             type="button"
             onClick={() => setLocale(item.code)}
-            className={`min-w-[2.75rem] rounded-full px-2.5 py-1 text-[11px] tracking-wide transition-colors duration-200 ${
+            className={`min-w-[2.25rem] rounded-full px-2 py-1 text-[10px] tracking-wide transition-colors duration-200 sm:min-w-[2.75rem] sm:px-2.5 sm:text-[11px] ${
               active
                 ? "bg-mist-50 text-ink-950"
                 : "text-mist-300 hover:text-mist-50"

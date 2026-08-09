@@ -6,10 +6,10 @@ export function PainPoints() {
   const { t } = useI18n();
 
   return (
-    <section id="pain" className="scroll-mt-24 border-t border-white/8 py-24 md:py-32">
-      <div className="mx-auto max-w-content px-5 md:px-8">
-        <p className="text-[12px] uppercase tracking-[0.22em] text-mist-400">{t.pain.eyebrow}</p>
-        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50 md:text-4xl">
+    <section id="pain" className="scroll-mt-24 border-t border-white/8 py-20 md:py-28">
+      <div className="mx-auto max-w-content safe-px">
+        <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.pain.eyebrow}</p>
+        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.pain.title}
         </h2>
         <div className="mt-14 grid gap-10 sm:grid-cols-2">

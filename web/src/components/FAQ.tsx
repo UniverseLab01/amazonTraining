@@ -8,10 +8,10 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-content px-5 md:px-8">
-        <p className="text-[12px] uppercase tracking-[0.22em] text-mist-400">{t.faq.eyebrow}</p>
-        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50 md:text-4xl">
+    <section id="faq" className="scroll-mt-24 py-20 md:py-28">
+      <div className="mx-auto max-w-content safe-px">
+        <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.faq.eyebrow}</p>
+        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.faq.title}
         </h2>
         <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
@@ -21,7 +21,7 @@ export function FAQ() {
               <div key={item.q}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                  className="flex min-h-[48px] w-full items-center justify-between gap-4 py-4 text-left sm:gap-6 sm:py-5"
                   onClick={() => setOpen(isOpen ? null : index)}
                   aria-expanded={isOpen}
                 >

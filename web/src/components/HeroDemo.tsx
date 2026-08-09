@@ -196,7 +196,7 @@ export function HeroDemo() {
 
   return (
     <div className="relative">
-      <div className="glass-panel overflow-hidden rounded-2xl shadow-glass">
+      <div className="glass-panel overflow-hidden rounded-[20px]">
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-white/25" />

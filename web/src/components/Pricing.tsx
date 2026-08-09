@@ -7,23 +7,21 @@ export function Pricing() {
   const { t } = useI18n();
 
   return (
-    <section id="pricing" className="scroll-mt-24 border-t border-white/8 bg-ink-900/50 py-24 md:py-32">
-      <div className="mx-auto max-w-content px-5 md:px-8">
-        <p className="text-[12px] uppercase tracking-[0.22em] text-mist-400">{t.pricing.eyebrow}</p>
-        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50 md:text-4xl">
+    <section id="pricing" className="scroll-mt-24 border-t border-white/8 bg-[#0b0b0d] py-20 md:py-28">
+      <div className="mx-auto max-w-content safe-px">
+        <p className="text-[12px] uppercase tracking-[0.2em] text-mist-400">{t.pricing.eyebrow}</p>
+        <h2 className="keep-phrase mt-4 max-w-2xl font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.pricing.title}
         </h2>
         <p className="mt-5 max-w-xl text-[15px] text-mist-300">{t.pricing.lead}</p>
         <p className="mt-3 font-mono text-[11px] tracking-wide text-mist-400">{t.pricing.currencyNote}</p>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid gap-3 md:grid-cols-3">
           {t.pricing.plans.map((plan) => (
             <div
               key={plan.id}
-              className={`flex flex-col rounded-2xl border p-6 backdrop-blur-md ${
-                plan.featured
-                  ? "border-white/25 bg-white/[0.08] shadow-glass"
-                  : "border-white/10 bg-white/[0.03]"
+              className={`flex flex-col rounded-[20px] border p-6 ${
+                plan.featured ? "border-white/20 bg-white/[0.06]" : "border-white/10 bg-transparent"
               }`}
             >
               <div className="flex items-baseline justify-between gap-3">

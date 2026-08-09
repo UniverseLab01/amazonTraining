@@ -14,8 +14,8 @@ export function WeChatBanner() {
   if (!show) return null;
 
   return (
-    <div className="border-b border-white/10 bg-white/[0.06] px-5 py-2.5 text-center text-[12px] leading-relaxed text-mist-200 md:px-8">
-      <span className="font-medium text-mist-50">{t.wechatBanner.title} · </span>
+    <div className="border-b border-white/10 bg-[#1d1d1f] px-4 py-2 text-center text-[11px] leading-snug text-mist-200 sm:text-[12px]">
+      <span className="text-mist-50">{t.wechatBanner.title} · </span>
       {t.wechatBanner.body}
     </div>
   );

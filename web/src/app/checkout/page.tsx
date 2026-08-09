@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { WeChatBanner } from "@/components/WeChatBanner";
 import { useI18n } from "@/i18n/context";
 import { activatePlan, getPaymentLink } from "@/lib/plan";
 import { isWeChatBrowser } from "@/i18n/context";
@@ -78,18 +79,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-950">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex h-16 max-w-content items-center justify-between px-5 md:px-8">
-          <Link href="/" className="font-display text-[15px] font-semibold tracking-[0.04em] text-mist-50">
+    <div className="min-h-screen bg-black">
+      <header className="border-b border-white/10 pt-[env(safe-area-inset-top)]">
+        <WeChatBanner />
+        <div className="mx-auto flex h-12 max-w-content items-center justify-between safe-px md:h-14">
+          <Link href="/" className="font-display text-[15px] font-semibold tracking-[0.02em] text-mist-50">
             Universe Lab
           </Link>
           <LanguageSwitcher />
         </div>
       </header>
 
-      <main className="mx-auto max-w-lg px-5 py-14 md:px-8">
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-mist-50">
+      <main className="mx-auto max-w-lg py-12 safe-px md:py-16">
+        <h1 className="keep-phrase font-display text-[28px] font-semibold tracking-[-0.03em] text-mist-50 md:text-[40px]">
           {t.checkout.title}
         </h1>
         <p className="mt-3 text-[15px] text-mist-300">{t.checkout.subtitle}</p>
@@ -99,7 +101,7 @@ export default function CheckoutPage() {
           </p>
         ) : null}
 
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <div className="mt-8 rounded-[20px] border border-white/10 bg-[#111113] p-5 md:p-6">
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-sm text-mist-400">{plan.name}</p>
