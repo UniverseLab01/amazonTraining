@@ -8,11 +8,14 @@ export const LOCALES: { code: Locale; label: string }[] = [
 
 export type PlanId = "trial" | "starter" | "pro";
 
+export type AgentStatus = "live" | "soon";
+
 export type Dictionary = {
   meta: { title: string; description: string };
   nav: {
     pain: string;
     about: string;
+    agents: string;
     cases: string;
     pricing: string;
     faq: string;
@@ -39,6 +42,21 @@ export type Dictionary = {
     lead: string;
     stats: { value: string; label: string }[];
     points: { title: string; body: string }[];
+    independentNote: string;
+  };
+  agents: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    live: string;
+    soon: string;
+    items: {
+      id: string;
+      status: AgentStatus;
+      name: string;
+      body: string;
+      cta: string;
+    }[];
   };
   cases: {
     eyebrow: string;
@@ -87,8 +105,15 @@ export type Dictionary = {
     brand: string;
     rights: string;
     privacy: string;
+    terms: string;
+    disclaimer: string;
   };
   privacyPage: {
+    title: string;
+    updated: string;
+    body: string[];
+  };
+  termsPage: {
     title: string;
     updated: string;
     body: string[];
@@ -114,12 +139,18 @@ export type Dictionary = {
   checkout: {
     title: string;
     subtitle: string;
-    payWithStripe: string;
+    payNow: string;
     demoPay: string;
     processing: string;
     includes: string;
     back: string;
     successRedirect: string;
     unknownPlan: string;
+    payHint: string;
+    wechatHint: string;
+  };
+  wechatBanner: {
+    title: string;
+    body: string;
   };
 };

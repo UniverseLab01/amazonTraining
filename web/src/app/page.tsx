@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { PainPoints } from "@/components/PainPoints";
 import { About } from "@/components/About";
+import { Agents } from "@/components/Agents";
 import { CaseStudy } from "@/components/CaseStudy";
 import { Pricing } from "@/components/Pricing";
 import { FAQ } from "@/components/FAQ";
@@ -28,6 +29,7 @@ export default function HomePage() {
         <Hero />
         <PainPoints />
         <About />
+        <Agents />
         <CaseStudy />
         <Pricing />
         <FAQ />

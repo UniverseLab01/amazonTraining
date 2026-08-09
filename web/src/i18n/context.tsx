@@ -22,10 +22,16 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
+export function isWeChatBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /MicroMessenger/i.test(navigator.userAgent);
+}
+
 function detectLocale(): Locale {
   if (typeof window === "undefined") return "zh-TW";
   const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
   if (saved === "zh-TW" || saved === "zh-CN" || saved === "en") return saved;
+  if (isWeChatBrowser()) return "zh-CN";
   const lang = navigator.language.toLowerCase();
   if (lang.startsWith("zh-cn") || lang === "zh-hans" || lang.startsWith("zh-sg")) {
     return "zh-CN";

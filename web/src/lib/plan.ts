@@ -68,9 +68,25 @@ export function getApiBase(): string {
   return process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
 }
 
-export function getStripeLink(id: "starter" | "pro"): string | null {
+/** Prefer Lemon Squeezy / Paddle MoR links; Stripe is fallback only. */
+export function getPaymentLink(id: "starter" | "pro"): string | null {
   if (id === "starter") {
-    return process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_STARTER || null;
+    return (
+      process.env.NEXT_PUBLIC_LS_PAYMENT_LINK_STARTER ||
+      process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER ||
+      process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_STARTER ||
+      null
+    );
   }
-  return process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_PRO || null;
+  return (
+    process.env.NEXT_PUBLIC_LS_PAYMENT_LINK_PRO ||
+    process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_PRO ||
+    process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_PRO ||
+    null
+  );
+}
+
+/** @deprecated use getPaymentLink */
+export function getStripeLink(id: "starter" | "pro"): string | null {
+  return getPaymentLink(id);
 }

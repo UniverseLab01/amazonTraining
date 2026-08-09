@@ -4,11 +4,12 @@ const zhTW: Dictionary = {
   meta: {
     title: "Universe Lab｜AI 亞馬遜廣告優化 Agent",
     description:
-      "由超過 15 年 Amazon 官方實戰經驗訓練的 AI Agent，幫跨境賣家一眼看穿無效 ACOS，直接輸出可上後台執行的 SOP。",
+      "由團隊在亞馬遜廣告生態一線操盤累積的方法論所訓練的 AI Agent，幫跨境賣家一眼看穿無效 ACOS，直接輸出可上後台執行的 SOP。獨立產品，與 Amazon 無關。",
   },
   nav: {
     pain: "痛點",
     about: "為什麼是我們",
+    agents: "Agents",
     cases: "實戰案例",
     pricing: "方案價格",
     faq: "常見問題",
@@ -18,7 +19,7 @@ const zhTW: Dictionary = {
   hero: {
     brand: "Universe Lab",
     headline: "一眼看穿無效 ACOS，直接給你可執行 SOP。",
-    sub: "不是通用聊天機器人。這是以超過 15 年 Amazon 官方實戰經驗訓練出來的廣告優化 Agent，專為台灣與全球跨境賣家設計。",
+    sub: "不是通用聊天機器人。這是以團隊多年在亞馬遜廣告生態一線操盤累積的方法論所訓練的廣告優化 Agent，專為台灣、中國大陸與全球跨境賣家設計。",
     primaryCta: "免費開始 2 次分析",
     secondaryCta: "看方案與價格",
     demoLabel: "產品 Demo",
@@ -48,18 +49,18 @@ const zhTW: Dictionary = {
   },
   about: {
     eyebrow: "為什麼是 Universe Lab",
-    title: "由超過 15 年 Amazon 官方實戰經驗訓練而成的 AI Agent。",
-    lead: "Universe Lab 的底層方法論，來自團隊長期服務 Amazon 廣告生態、陪伴品牌與賣家打穿亞太與歐美市場的第一線操盤經驗。我們把官方訓練邏輯、帳戶健檢框架與高階投手判斷，固化成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。",
+    title: "方法論來自團隊在亞馬遜廣告生態的一線操盤累積。",
+    lead: "Universe Lab 把團隊多年陪伴品牌與賣家打穿亞太與歐美市場的帳戶健檢、投放結構與高階投手判斷，整理成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。我們描述的是團隊經驗的累積，不是任何平台的官方背書。",
     stats: [
-      { value: "15+ yrs", label: "Amazon 官方相關實戰累積" },
+      { value: "15+ yrs", label: "亞馬遜廣告生態實戰累積" },
       { value: "$500M+", label: "服務客戶累計營業額量級" },
       { value: "$80M+", label: "經手廣告營收操盤量級" },
       { value: "APAC → Global", label: "橫跨亞太與歐美站點經驗" },
     ],
     points: [
       {
-        title: "官方方法論 × 真實帳戶訊號",
-        body: "以 Amazon 廣告體系的結構化思維解讀你的報表，定位無效花費與可擴量結構。",
+        title: "生態方法論 × 真實帳戶訊號",
+        body: "以亞馬遜廣告體系的結構化思維解讀你的報表，定位無效花費與可擴量結構。",
       },
       {
         title: "對接後台的執行語言",
@@ -67,7 +68,39 @@ const zhTW: Dictionary = {
       },
       {
         title: "為付費決策而生的專業輸出",
-        body: "【核心診斷】【數據歸因】【戰略思維】【即刻執行 SOP】，一次給完，減少无效會議。",
+        body: "【核心診斷】【數據歸因】【戰略思維】【即刻執行 SOP】，一次給完，減少無效會議。",
+      },
+    ],
+    independentNote:
+      "Universe Lab 為獨立產品，與 Amazon.com, Inc. 及其關聯公司無關，亦非官方合作或認證。網站不披露任何前任雇主之保密資訊。",
+  },
+  agents: {
+    eyebrow: "Agent 平台",
+    title: "先上廣告 Agent，選品與市場分析接著來。",
+    lead: "同一個 Universe Lab 帳戶與點數錢包。新 Agent 上線後，專業方案可優先使用，不必另開三套訂閱。",
+    live: "已上線",
+    soon: "即將推出",
+    items: [
+      {
+        id: "ads",
+        status: "live",
+        name: "廣告優化 Agent",
+        body: "上傳搜尋詞／投放報表，輸出可在廣告後台照做的 SOP。",
+        cta: "免費開始分析",
+      },
+      {
+        id: "sourcing",
+        status: "soon",
+        name: "選品 Agent",
+        body: "依成本、競爭與合規框架給出 Go / Watch / No-go，再接到上市廣告建議。",
+        cta: "即將開放",
+      },
+      {
+        id: "market",
+        status: "soon",
+        name: "市場分析 Agent",
+        body: "讀 Brand Analytics、SQP 或種子詞，產出需求地圖與機會關鍵字。",
+        cta: "即將開放",
       },
     ],
   },
@@ -136,7 +169,8 @@ const zhTW: Dictionary = {
     title: "全球統一定價，全部以美金（USD）計價。",
     lead: "不分地區、不做匯率差價。你看到的美金價格，就是全球一致的結帳基準。",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote: "付費方案支援 Stripe（全球信用卡、Apple Pay）與主流跨境聚合支付；付款完成後立即開通分析次數。",
+    payNote:
+      "全球統一以 USD 結帳。台灣、中國大陸與其他地區皆可使用國際信用卡／部分 Apple Pay，經 Lemon Squeezy 或 Paddle（Merchant of Record）代收款與報稅。暫不提供微信支付／支付寶（需中國境內主體）。尚未設立公司前，由 MoR 處理銷售稅，適合個人／工作室階段。",
     popular: "最受歡迎",
     plans: [
       {
@@ -154,7 +188,7 @@ const zhTW: Dictionary = {
         price: "$29",
         unit: "USD / 月",
         quota: "10 次報表分析",
-        features: ["付款後立即開通 10 次", "適合個人賣家每週复盤", "多語輸出"],
+        features: ["付款後立即開通 10 次", "適合個人賣家每週复盤", "多語輸出", "同一點數錢包，未來 Agent 共用"],
         cta: "開始訂閱",
         featured: true,
       },
@@ -164,30 +198,42 @@ const zhTW: Dictionary = {
         price: "$49",
         unit: "USD / 月",
         quota: "20 次報表分析",
-        features: ["付款後立即開通 20 次", "適合團隊協作節奏", "優先功能更新"],
+        features: ["付款後立即開通 20 次", "適合團隊協作節奏", "新 Agent（選品／市場）優先使用"],
         cta: "升級專業版",
       },
     ],
   },
   faq: {
     eyebrow: "常見問題",
-    title: "付款、隱私與產品差異。",
+    title: "付款、大陸訪問、品牌與合規。",
     items: [
+      {
+        q: "大陸賣家能用嗎？可以用微信公眾號打開嗎？",
+        a: "可以。微信公眾號可外連本站 HTTPS 網址；站內有簡體中文，微信內建瀏覽器可瀏覽與試用。跨境賣家工作室通常已有出境網路。若家用寬頻打不開，請改用可訪問國際網站的網路。完成付款時，建議用系統瀏覽器打開結帳頁（MoR 金流在微信內可能受限）。目前不提供境內備案域名與微信支付。",
+      },
+      {
+        q: "台灣、大陸、全球怎麼付費？",
+        a: "全球統一 USD，經 Lemon Squeezy 或 Paddle（Merchant of Record）收國際信用卡／部分 Apple Pay。大陸賣家請用境外卡（Visa／Mastercard 等）。暫無微信支付、支付寶。稅務由 MoR 代處理，個人階段即可對全球收款。",
+      },
+      {
+        q: "你們和 Amazon 官方是什麼關係？",
+        a: "無關。Universe Lab 是獨立產品，不代表 Amazon、亦非官方合作或認證。品牌介紹說的是團隊在亞馬遜廣告生態一線操盤累積的方法論，不會披露任何雇主名稱或保密資訊。",
+      },
+      {
+        q: "目前沒有公司，這樣公開收款合法嗎？",
+        a: "公開網站本身不要求先設公司。全球向消費者收款，我們走 MoR（Lemon Squeezy／Paddle）代銷售與代報稅，避免個人直接當跨境商戶。台灣若經常性營收，建議下一步登記工作室或有限公司以便開發票與責任隔離；要做微信支付／ICP 備案才需要中國境內主體。詳見使用條款。",
+      },
+      {
+        q: "之後會有選品或市場分析 Agent 嗎？",
+        a: "會。官網已預留 Agent 平台：廣告優化已上線；選品與市場分析將接在同一套點數與帳號上，不必另開三套訂閱。",
+      },
       {
         q: "上傳的廣告報表會被拿去訓練模型嗎？",
         a: "預設用於當次分析與維持服務所需的最小處理。我們不會把你的帳戶報表對外販售；資料保留與刪除機制見隱私權條款。",
       },
       {
-        q: "為什麼全球都用美金定價？",
-        a: "為避免各地匯率與地區價差造成比價混亂，Universe Lab 採全球統一定價（USD），結帳與對帳更單純。",
-      },
-      {
-        q: "支援哪些付款方式？",
-        a: "透過 Stripe 支援全球主流信用卡與 Apple Pay，並規劃串接跨境聚合支付，方便台灣、中國大陸與歐美賣家完成訂閱。",
-      },
-      {
         q: "這跟直接把報表貼給 ChatGPT 有什麼不同？",
-        a: "差異在訓練來源與輸出紀律。Universe Lab 以超過 15 年 Amazon 官方實戰經驗與操盤框架訓練／約束 Agent，強制輸出可上後台執行的 SOP（點名關鍵字、出價%、暫停、否定詞），而不是通用模型的空泛建議。",
+        a: "差異在方法論來源與輸出紀律。Agent 被約束成必須輸出可上後台執行的 SOP（點名關鍵字、出價%、暫停、否定詞），而不是通用模型的空泛建議。",
       },
       {
         q: "免費體驗之後如何升級？",
@@ -207,15 +253,32 @@ const zhTW: Dictionary = {
     brand: "Universe Lab",
     rights: "© 2026 Universe Lab. All rights reserved.",
     privacy: "隱私權條款",
+    terms: "使用條款",
+    disclaimer:
+      "獨立產品，與 Amazon.com, Inc. 無關。非官方合作或認證。",
   },
   privacyPage: {
     title: "隱私權條款",
-    updated: "最後更新：2026-08-02",
+    updated: "最後更新：2026-08-09",
     body: [
-      "Universe Lab（「我們」）重視您的隱私。本條款說明我們如何蒐集、使用與保護您在使用本網站與 AI 廣告分析服務時提供的資訊。",
-      "我們可能處理的資料包含：聯絡資訊、訂閱狀態，以及您主動上傳的廣告報表。報表資料僅用於提供分析結果與維持服務運作。",
-      "支付由 Stripe 等金流服務商處理，我們不儲存完整信用卡號碼。",
+      "Universe Lab（「我們」）重視您的隱私。本條款說明我們如何蒐集、使用與保護您在使用本網站與 AI 分析服務時提供的資訊。",
+      "我們可能處理的資料包含：聯絡資訊、訂閱狀態、網路 IP（用於免費額度防濫用），以及您主動上傳的報表。報表資料僅用於提供分析結果與維持服務運作。",
+      "付費由 Lemon Squeezy、Paddle 等 Merchant of Record 或信用卡收單方處理；我們不儲存完整信用卡號碼。MoR 可能依其隱私政策與所在地法規處理稅務與帳單資料。",
+      "Universe Lab 目前由獨立營運者提供服務；設立工作室或公司後，本條款中的營運主體名稱將更新並公告。",
       "如需查詢、更正或刪除個人資料，請聯絡 universelab01@gmail.com。",
+    ],
+  },
+  termsPage: {
+    title: "使用條款",
+    updated: "最後更新：2026-08-09",
+    body: [
+      "使用 Universe Lab 即表示您同意本條款。本服務為獨立開發的軟體工具，協助賣家解讀自行上傳的廣告或其他營運報表。",
+      "品牌與歸屬：Universe Lab 與 Amazon.com, Inc. 及其關聯公司無關，不是官方產品、合作夥伴或認證方案。網站所稱方法論，指團隊在亞馬遜廣告生態一線實務中自行整理的經驗，不含任何保密協議所禁止揭露的雇主內部資訊。",
+      "服務範圍：目前提供廣告優化 Agent；選品、市場分析等 Agent 將陸續上線。免費額度依 IP 限制。付費方案以結帳頁標示的 USD 價格為準。",
+      "付款與稅務：全球消費者（含台灣、中國大陸及其他地區）可透過 Lemon Squeezy 或 Paddle 等 MoR 以國際卡支付。MoR 為法定賣方，代為處理部分司法管轄區的銷售稅／VAT。我們暫不提供微信支付、支付寶。開發票需求請先來信；在設立台灣工作室或公司前，可能僅能提供 MoR 收據。",
+      "中國大陸訪問：微信公眾號可外連本站。我們不承諾所有大陸家用網路均可訪問國際 CDN／API；亦不提供 ICP 備案域名，除非未來設立境內主體。",
+      "免責：分析結果僅供決策參考，不構成投資、稅務或平台合規保證。您須自行核對後台操作。",
+      "聯絡：universelab01@gmail.com",
     ],
   },
   analyze: {
@@ -238,14 +301,21 @@ const zhTW: Dictionary = {
   },
   checkout: {
     title: "確認訂閱並付款",
-    subtitle: "付款完成後，將立即開通分析次數並進入 Agent。",
-    payWithStripe: "使用 Stripe 付款",
+    subtitle: "全球統一 USD。付款完成後開通分析次數並進入 Agent。",
+    payNow: "使用國際卡付款",
     demoPay: "模擬付款成功（開發／示範）",
     processing: "處理中…",
     includes: "本方案包含",
     back: "返回方案",
     successRedirect: "付款成功，正在進入 Agent…",
     unknownPlan: "找不到此方案，請回到價格頁重新選擇。",
+    payHint:
+      "由 Lemon Squeezy／Paddle 作為 Merchant of Record 收款。台灣、大陸與全球賣家皆可用 Visa／Mastercard 等國際卡；暫不支援微信支付與支付寶。",
+    wechatHint: "偵測到微信內建瀏覽器。請用右上角選單「在瀏覽器打開」再付款，成功率較高。",
+  },
+  wechatBanner: {
+    title: "微信內開啟",
+    body: "可瀏覽與試用。若要付款，請用系統瀏覽器打開本頁（國際卡結帳在微信內可能失敗）。",
   },
 };
 
@@ -253,11 +323,12 @@ const zhCN: Dictionary = {
   meta: {
     title: "Universe Lab｜AI 亚马逊广告优化 Agent",
     description:
-      "由超过 15 年 Amazon 官方实战经验训练的 AI Agent，帮跨境卖家一眼看穿无效 ACOS，直接输出可上后台执行的 SOP。",
+      "由团队在亚马逊广告生态一线操盘积累的方法论所训练的 AI Agent，帮跨境卖家一眼看穿无效 ACOS，直接输出可上后台执行的 SOP。独立产品，与 Amazon 无关。",
   },
   nav: {
     pain: "痛点",
     about: "为何选择我们",
+    agents: "Agents",
     cases: "实战案例",
     pricing: "套餐价格",
     faq: "常见问题",
@@ -267,7 +338,7 @@ const zhCN: Dictionary = {
   hero: {
     brand: "Universe Lab",
     headline: "一眼看穿无效 ACOS，直接给你可执行 SOP。",
-    sub: "不是通用聊天机器人。这是以超过 15 年 Amazon 官方实战经验训练出来的广告优化 Agent，专为跨境卖家打造。",
+    sub: "不是通用聊天机器人。这是以团队多年在亚马逊广告生态一线操盘积累的方法论所训练的广告优化 Agent，专为台湾、中国大陆与全球跨境卖家打造。",
     primaryCta: "免费开始 2 次分析",
     secondaryCta: "查看套餐价格",
     demoLabel: "产品 Demo",
@@ -297,18 +368,18 @@ const zhCN: Dictionary = {
   },
   about: {
     eyebrow: "为何是 Universe Lab",
-    title: "由超过 15 年 Amazon 官方实战经验训练而成的 AI Agent。",
-    lead: "Universe Lab 的底层方法论，来自团队长期服务 Amazon 广告生态、陪伴品牌与卖家打穿亚太与欧美市场的一线操盘经验。我们把官方训练逻辑、账户体检框架与高阶投手判断，固化成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。",
+    title: "方法论来自团队在亚马逊广告生态的一线操盘积累。",
+    lead: "Universe Lab 把团队多年陪伴品牌与卖家打穿亚太与欧美市场的账户体检、投放结构与高阶投手判断，整理成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。我们描述的是团队经验的积累，不是任何平台的官方背书。",
     stats: [
-      { value: "15+ yrs", label: "Amazon 官方相关实战积累" },
+      { value: "15+ yrs", label: "亚马逊广告生态实战积累" },
       { value: "$500M+", label: "服务客户累计营业额量级" },
       { value: "$80M+", label: "经手广告营收操盘量级" },
       { value: "APAC → Global", label: "横跨亚太与欧美站点经验" },
     ],
     points: [
       {
-        title: "官方方法论 × 真实账户信号",
-        body: "以 Amazon 广告体系的结构化思维解读你的报表，定位无效花费与可放量结构。",
+        title: "生态方法论 × 真实账户信号",
+        body: "以亚马逊广告体系的结构化思维解读你的报表，定位无效花费与可放量结构。",
       },
       {
         title: "对接后台的执行语言",
@@ -317,6 +388,38 @@ const zhCN: Dictionary = {
       {
         title: "为付费决策而生的专业输出",
         body: "【核心诊断】【数据归因】【战略思维】【即刻执行 SOP】，一次给完，减少无效会议。",
+      },
+    ],
+    independentNote:
+      "Universe Lab 为独立产品，与 Amazon.com, Inc. 及其关联公司无关，亦非官方合作或认证。网站不披露任何前任雇主之保密信息。",
+  },
+  agents: {
+    eyebrow: "Agent 平台",
+    title: "先上广告 Agent，选品与市场分析接着来。",
+    lead: "同一个 Universe Lab 账户与点数钱包。新 Agent 上线后，专业套餐可优先使用，不必另开三套订阅。",
+    live: "已上线",
+    soon: "即将推出",
+    items: [
+      {
+        id: "ads",
+        status: "live",
+        name: "广告优化 Agent",
+        body: "上传搜索词／投放报表，输出可在广告后台照做的 SOP。",
+        cta: "免费开始分析",
+      },
+      {
+        id: "sourcing",
+        status: "soon",
+        name: "选品 Agent",
+        body: "按成本、竞争与合规框架给出 Go / Watch / No-go，再接到上市广告建议。",
+        cta: "即将开放",
+      },
+      {
+        id: "market",
+        status: "soon",
+        name: "市场分析 Agent",
+        body: "读 Brand Analytics、SQP 或种子词，产出需求地图与机会关键词。",
+        cta: "即将开放",
       },
     ],
   },
@@ -385,7 +488,8 @@ const zhCN: Dictionary = {
     title: "全球统一定价，全部以美元（USD）计价。",
     lead: "不分地区、不做汇率差价。你看到的美元价格，就是全球一致的结算基准。",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote: "付费套餐支持 Stripe（全球信用卡、Apple Pay）与主流跨境聚合支付；付款完成后立即开通分析次数。",
+    payNote:
+      "全球统一以 USD 结算。台湾、中国大陆与其他地区均可使用国际信用卡／部分 Apple Pay，经 Lemon Squeezy 或 Paddle（Merchant of Record）代收款与报税。暂不提供微信支付／支付宝（需中国境内主体）。尚未设立公司前，由 MoR 处理销售税，适合个人／工作室阶段。",
     popular: "最受欢迎",
     plans: [
       {
@@ -403,7 +507,7 @@ const zhCN: Dictionary = {
         price: "$29",
         unit: "USD / 月",
         quota: "10 次报表分析",
-        features: ["付款后立即开通 10 次", "适合个人卖家每周复盘", "多语输出"],
+        features: ["付款后立即开通 10 次", "适合个人卖家每周复盘", "多语输出", "同一点数钱包，未来 Agent 共用"],
         cta: "开始订阅",
         featured: true,
       },
@@ -413,30 +517,42 @@ const zhCN: Dictionary = {
         price: "$49",
         unit: "USD / 月",
         quota: "20 次报表分析",
-        features: ["付款后立即开通 20 次", "适合团队协作节奏", "优先功能更新"],
+        features: ["付款后立即开通 20 次", "适合团队协作节奏", "新 Agent（选品／市场）优先使用"],
         cta: "升级专业版",
       },
     ],
   },
   faq: {
     eyebrow: "常见问题",
-    title: "付款、隐私与产品差异。",
+    title: "付款、大陆访问、品牌与合规。",
     items: [
+      {
+        q: "大陆卖家能用吗？可以用微信公众号打开吗？",
+        a: "可以。微信公众号可外链本站 HTTPS 网址；站内有简体中文，微信内置浏览器可浏览与试用。跨境卖家工作室通常已有出境网络。若家用宽带打不开，请改用可访问国际网站的网络。完成付款时，建议用系统浏览器打开结账页（MoR 金流在微信内可能受限）。目前不提供境内备案域名与微信支付。",
+      },
+      {
+        q: "台湾、大陆、全球怎么付费？",
+        a: "全球统一 USD，经 Lemon Squeezy 或 Paddle（Merchant of Record）收国际信用卡／部分 Apple Pay。大陆卖家请用境外卡（Visa／Mastercard 等）。暂无微信支付、支付宝。税务由 MoR 代处理，个人阶段即可对全球收款。",
+      },
+      {
+        q: "你们和 Amazon 官方是什么关系？",
+        a: "无关。Universe Lab 是独立产品，不代表 Amazon、亦非官方合作或认证。品牌介绍说的是团队在亚马逊广告生态一线操盘积累的方法论，不会披露任何雇主名称或保密信息。",
+      },
+      {
+        q: "目前没有公司，这样公开收款合法吗？",
+        a: "公开网站本身不要求先设公司。全球向消费者收款，我们走 MoR（Lemon Squeezy／Paddle）代销售与代报税，避免个人直接当跨境商户。台湾若经常性营收，建议下一步登记工作室或有限公司以便开发票与责任隔离；要做微信支付／ICP 备案才需要中国境内主体。详见使用条款。",
+      },
+      {
+        q: "之后会有选品或市场分析 Agent 吗？",
+        a: "会。官网已预留 Agent 平台：广告优化已上线；选品与市场分析将接在同一套点数与账号上，不必另开三套订阅。",
+      },
       {
         q: "上传的广告报表会被拿去训练模型吗？",
         a: "默认用于当次分析与维持服务所需的最小处理。我们不会把你的账户报表对外贩售；数据保留与删除机制见隐私权条款。",
       },
       {
-        q: "为什么全球都用美元定价？",
-        a: "为避免各地汇率与地区价差造成比价混乱，Universe Lab 采用全球统一定价（USD），结账与对账更简单。",
-      },
-      {
-        q: "支持哪些付款方式？",
-        a: "通过 Stripe 支持全球主流信用卡与 Apple Pay，并规划对接跨境聚合支付，方便台湾、中国大陆与欧美卖家完成订阅。",
-      },
-      {
         q: "这跟直接把报表贴给 ChatGPT 有什么不同？",
-        a: "差异在训练来源与输出纪律。Universe Lab 以超过 15 年 Amazon 官方实战经验与操盘框架训练／约束 Agent，强制输出可上后台执行的 SOP（点名关键词、出价%、暂停、否定词），而不是通用模型的空泛建议。",
+        a: "差异在方法论来源与输出纪律。Agent 被约束成必须输出可上后台执行的 SOP（点名关键词、出价%、暂停、否定词），而不是通用模型的空泛建议。",
       },
       {
         q: "免费体验之后如何升级？",
@@ -456,15 +572,32 @@ const zhCN: Dictionary = {
     brand: "Universe Lab",
     rights: "© 2026 Universe Lab. All rights reserved.",
     privacy: "隐私权条款",
+    terms: "使用条款",
+    disclaimer:
+      "独立产品，与 Amazon.com, Inc. 无关。非官方合作或认证。",
   },
   privacyPage: {
     title: "隐私权条款",
-    updated: "最后更新：2026-08-02",
+    updated: "最后更新：2026-08-09",
     body: [
-      "Universe Lab（「我们」）重视您的隐私。本条款说明我们如何收集、使用与保护您在使用本网站与 AI 广告分析服务时提供的信息。",
-      "我们可能处理的数据包含：联系信息、订阅状态，以及您主动上传的广告报表。报表数据仅用于提供分析结果与维持服务运作。",
-      "支付由 Stripe 等支付服务商处理，我们不存储完整信用卡号码。",
+      "Universe Lab（「我们」）重视您的隐私。本条款说明我们如何收集、使用与保护您在使用本网站与 AI 分析服务时提供的信息。",
+      "我们可能处理的数据包含：联系信息、订阅状态、网络 IP（用于免费额度防滥用），以及您主动上传的报表。报表数据仅用于提供分析结果与维持服务运作。",
+      "付费由 Lemon Squeezy、Paddle 等 Merchant of Record 或信用卡收单方处理；我们不存储完整信用卡号码。MoR 可能依其隐私政策与所在地法规处理税务与账单数据。",
+      "Universe Lab 目前由独立运营者提供服务；设立工作室或公司后，本条款中的运营主体名称将更新并公告。",
       "如需查询、更正或删除个人数据，请联系 universelab01@gmail.com。",
+    ],
+  },
+  termsPage: {
+    title: "使用条款",
+    updated: "最后更新：2026-08-09",
+    body: [
+      "使用 Universe Lab 即表示您同意本条款。本服务为独立开发的软件工具，协助卖家解读自行上传的广告或其他运营报表。",
+      "品牌与归属：Universe Lab 与 Amazon.com, Inc. 及其关联公司无关，不是官方产品、合作伙伴或认证方案。网站所称方法论，指团队在亚马逊广告生态一线实务中自行整理的经验，不含任何保密协议所禁止披露的雇主内部信息。",
+      "服务范围：目前提供广告优化 Agent；选品、市场分析等 Agent 将陆续上线。免费额度按 IP 限制。付费套餐以结账页标示的 USD 价格为准。",
+      "付款与税务：全球消费者（含台湾、中国大陆及其他地区）可通过 Lemon Squeezy 或 Paddle 等 MoR 以国际卡支付。MoR 为法定卖方，代为处理部分司法管辖区的销售税／VAT。我们暂不提供微信支付、支付宝。开发票需求请先来信；在设立台湾工作室或公司前，可能仅能提供 MoR 收据。",
+      "中国大陆访问：微信公众号可外链本站。我们不承诺所有大陆家用网络均可访问国际 CDN／API；亦不提供 ICP 备案域名，除非未来设立境内主体。",
+      "免责：分析结果仅供决策参考，不构成投资、税务或平台合规保证。您须自行核对后台操作。",
+      "联系：universelab01@gmail.com",
     ],
   },
   analyze: {
@@ -487,14 +620,21 @@ const zhCN: Dictionary = {
   },
   checkout: {
     title: "确认订阅并付款",
-    subtitle: "付款完成后，将立即开通分析次数并进入 Agent。",
-    payWithStripe: "使用 Stripe 付款",
+    subtitle: "全球统一 USD。付款完成后开通分析次数并进入 Agent。",
+    payNow: "使用国际卡付款",
     demoPay: "模拟付款成功（开发／演示）",
     processing: "处理中…",
     includes: "本套餐包含",
     back: "返回套餐",
     successRedirect: "付款成功，正在进入 Agent…",
     unknownPlan: "找不到此套餐，请回到价格页重新选择。",
+    payHint:
+      "由 Lemon Squeezy／Paddle 作为 Merchant of Record 收款。台湾、大陆与全球卖家均可用 Visa／Mastercard 等国际卡；暂不支持微信支付与支付宝。",
+    wechatHint: "检测到微信内置浏览器。请用右上角菜单「在浏览器打开」再付款，成功率更高。",
+  },
+  wechatBanner: {
+    title: "微信内打开",
+    body: "可浏览与试用。若要付款，请用系统浏览器打开本页（国际卡结账在微信内可能失败）。",
   },
 };
 
@@ -502,11 +642,12 @@ const en: Dictionary = {
   meta: {
     title: "Universe Lab | AI Amazon Ads Optimization Agent",
     description:
-      "An AI Agent trained on 15+ years of Amazon official operating practice—spot wasted ACOS and get console-ready SOPs.",
+      "An AI Agent trained on team playbooks from years in the Amazon ads ecosystem—spot wasted ACOS and get console-ready SOPs. Independent product, not affiliated with Amazon.",
   },
   nav: {
     pain: "Pain points",
     about: "Why us",
+    agents: "Agents",
     cases: "Case study",
     pricing: "Pricing",
     faq: "FAQ",
@@ -516,7 +657,7 @@ const en: Dictionary = {
   hero: {
     brand: "Universe Lab",
     headline: "See wasted ACOS instantly. Get console-ready SOPs.",
-    sub: "Not a generic chatbot. An ads optimization Agent trained on 15+ years of Amazon official operating practice—built for cross-border sellers worldwide.",
+    sub: "Not a generic chatbot. An ads optimization Agent trained on team playbooks from years operating in the Amazon ads ecosystem—built for sellers in Taiwan, mainland China, and worldwide.",
     primaryCta: "Start 2 free analyses",
     secondaryCta: "View pricing",
     demoLabel: "Product demo",
@@ -546,17 +687,17 @@ const en: Dictionary = {
   },
   about: {
     eyebrow: "Why Universe Lab",
-    title: "An AI Agent trained on 15+ years of Amazon official operating practice.",
-    lead: "Universe Lab’s decision engine is built from long-form work inside the Amazon ads ecosystem—supporting brands and sellers across APAC and Western marketplaces. We encode official training logic, account-review frameworks, and senior trader judgment into a repeatable system: not a model that chats, but an operating brain that issues orders.",
+    title: "Playbooks from team experience in the Amazon ads ecosystem.",
+    lead: "Universe Lab turns years of account reviews, campaign structure, and senior trader judgment—supporting brands and sellers across APAC and Western marketplaces—into a repeatable decision engine: not a model that chats, but an operating brain that issues orders. We describe accumulated team experience, not an official endorsement by any platform.",
     stats: [
-      { value: "15+ yrs", label: "Amazon official operating depth" },
+      { value: "15+ yrs", label: "Hands-on Amazon ads ecosystem depth" },
       { value: "$500M+", label: "Client GMV scale supported" },
       { value: "$80M+", label: "Ads revenue operated" },
       { value: "APAC → Global", label: "Marketplace coverage" },
     ],
     points: [
       {
-        title: "Official methodology × live account signals",
+        title: "Ecosystem method × live account signals",
         body: "Read your export through Amazon ads structure—locate waste and scalable builds.",
       },
       {
@@ -566,6 +707,38 @@ const en: Dictionary = {
       {
         title: "Output built for paid decisions",
         body: "Core diagnosis, attribution, strategy, and immediate SOP—in one pass.",
+      },
+    ],
+    independentNote:
+      "Universe Lab is an independent product, not affiliated with, endorsed by, or certified by Amazon.com, Inc. or its affiliates. We do not disclose confidential information from any former employer.",
+  },
+  agents: {
+    eyebrow: "Agent platform",
+    title: "Ads Agent first. Sourcing and market analysis next.",
+    lead: "One Universe Lab wallet. When new Agents ship, Pro unlocks them first—no three separate subscriptions.",
+    live: "Live",
+    soon: "Coming soon",
+    items: [
+      {
+        id: "ads",
+        status: "live",
+        name: "Ads Optimization Agent",
+        body: "Upload search-term / targeting exports and get SOPs you can run in Ads console.",
+        cta: "Start free analysis",
+      },
+      {
+        id: "sourcing",
+        status: "soon",
+        name: "Sourcing Agent",
+        body: "Go / Watch / No-go from cost, competition, and compliance—then launch-ads guidance.",
+        cta: "Coming soon",
+      },
+      {
+        id: "market",
+        status: "soon",
+        name: "Market Analysis Agent",
+        body: "Read Brand Analytics, SQP, or seed keywords into a demand map and opportunity list.",
+        cta: "Coming soon",
       },
     ],
   },
@@ -634,7 +807,8 @@ const en: Dictionary = {
     title: "One global price list. USD only.",
     lead: "No regional FX games. The USD price you see is the global checkout baseline.",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote: "Paid plans via Stripe (global cards, Apple Pay) and major cross-border aggregators. Quota unlocks immediately after payment.",
+    payNote:
+      "USD only, worldwide. Sellers in Taiwan, mainland China, and elsewhere can pay with international cards / some Apple Pay via Lemon Squeezy or Paddle (Merchant of Record). WeChat Pay and Alipay are not available yet (they need a China entity). Before incorporating, MoR handles sales tax—fit for an individual / studio stage.",
     popular: "Most popular",
     plans: [
       {
@@ -652,7 +826,7 @@ const en: Dictionary = {
         price: "$29",
         unit: "USD / mo",
         quota: "10 report analyses",
-        features: ["10 runs unlock after payment", "Weekly seller cadence", "Multilingual output"],
+        features: ["10 runs unlock after payment", "Weekly seller cadence", "Multilingual output", "Shared wallet for future Agents"],
         cta: "Subscribe",
         featured: true,
       },
@@ -662,30 +836,42 @@ const en: Dictionary = {
         price: "$49",
         unit: "USD / mo",
         quota: "20 report analyses",
-        features: ["20 runs unlock after payment", "Team-friendly pace", "Earlier product updates"],
+        features: ["20 runs unlock after payment", "Team-friendly pace", "Early access to sourcing / market Agents"],
         cta: "Upgrade to Pro",
       },
     ],
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Payments, privacy, differentiation.",
+    title: "Payments, China access, brand, and compliance.",
     items: [
+      {
+        q: "Can mainland China sellers use this? Can a WeChat OA link here?",
+        a: "Yes. A WeChat official account can link to this HTTPS site. Simplified Chinese is available; WeChat’s in-app browser can browse and try the product. Cross-border seller studios usually already have outbound internet. If home broadband cannot reach international CDN/API, switch networks. For checkout, open in the system browser—MoR payments often fail inside WeChat. We do not offer an ICP-filed China domain or WeChat Pay yet.",
+      },
+      {
+        q: "How do TW, CN, and global customers pay?",
+        a: "One USD price via Lemon Squeezy or Paddle (Merchant of Record) with international cards / some Apple Pay. Mainland sellers should use an overseas Visa/Mastercard. No WeChat Pay or Alipay yet. MoR handles tax, so an individual operator can sell globally.",
+      },
+      {
+        q: "Are you affiliated with Amazon?",
+        a: "No. Universe Lab is independent—not an Amazon product, partner, or certification. Brand copy refers to team experience accumulated in the Amazon ads ecosystem. We do not name former employers or disclose confidential information.",
+      },
+      {
+        q: "Is it legal to sell publicly without a company?",
+        a: "A public website does not require incorporating first. For consumer payments worldwide we use a MoR (Lemon Squeezy/Paddle) as the seller of record. In Taiwan, if revenue becomes regular, register a studio or limited company for invoices and liability. WeChat Pay / ICP filing needs a China entity. See Terms.",
+      },
+      {
+        q: "Will you add sourcing or market-analysis Agents?",
+        a: "Yes. The site is already an Agent platform: ads is live; sourcing and market analysis will share the same wallet and account—no three separate subscriptions.",
+      },
       {
         q: "Will my ads reports train your models?",
         a: "Data is processed to deliver your analysis and operate the service. We do not sell your account reports. Retention and deletion are covered in the Privacy Policy.",
       },
       {
-        q: "Why USD globally?",
-        a: "To avoid FX and regional price noise. Universe Lab uses one USD price list worldwide.",
-      },
-      {
-        q: "Which payment methods?",
-        a: "Stripe for global cards and Apple Pay, plus planned cross-border aggregators for TW, CN, and Western sellers.",
-      },
-      {
         q: "How is this different from pasting into ChatGPT?",
-        a: "Training source and output discipline. Universe Lab is constrained by 15+ years of Amazon official operating practice and frameworks—forcing console-ready SOPs (named terms, bid %, pauses, negatives), not generic advice.",
+        a: "Playbook source and output discipline. The Agent must emit console-ready SOPs (named terms, bid %, pauses, negatives), not generic advice.",
       },
       {
         q: "How do I upgrade after the free trial?",
@@ -705,15 +891,31 @@ const en: Dictionary = {
     brand: "Universe Lab",
     rights: "© 2026 Universe Lab. All rights reserved.",
     privacy: "Privacy",
+    terms: "Terms",
+    disclaimer: "Independent product. Not affiliated with Amazon.com, Inc.",
   },
   privacyPage: {
     title: "Privacy Policy",
-    updated: "Last updated: 2026-08-02",
+    updated: "Last updated: 2026-08-09",
     body: [
-      "Universe Lab (“we”) respects your privacy. This policy explains how we collect, use, and protect information when you use our website and AI ads analysis services.",
-      "Data may include contact details, subscription status, and ads report files you upload. Report data is used to deliver analysis and operate the service.",
-      "Payments are processed by Stripe and similar providers; we do not store full card numbers.",
+      "Universe Lab (“we”) respects your privacy. This policy explains how we collect, use, and protect information when you use our website and AI analysis services.",
+      "Data may include contact details, subscription status, network IP (for free-trial abuse limits), and report files you upload. Report data is used to deliver analysis and operate the service.",
+      "Payments are processed by Lemon Squeezy, Paddle, or similar Merchants of Record / card processors; we do not store full card numbers. The MoR may process tax and billing data under its own policy and local law.",
+      "Universe Lab is currently operated by an independent operator. After a studio or company is formed, the legal entity name in this policy will be updated and announced.",
       "To access, correct, or delete personal data, contact universelab01@gmail.com.",
+    ],
+  },
+  termsPage: {
+    title: "Terms of Use",
+    updated: "Last updated: 2026-08-09",
+    body: [
+      "By using Universe Lab you agree to these terms. The service is independently developed software to help sellers interpret ads or operations reports they upload themselves.",
+      "Brand: Universe Lab is not affiliated with Amazon.com, Inc. or its affiliates and is not an official product, partner, or certification. “Playbooks” means experience the team compiled from work in the Amazon ads ecosystem, excluding any confidential employer information.",
+      "Scope: Ads Optimization Agent is live; sourcing and market-analysis Agents will follow. Free quota is IP-limited. Paid plans are the USD prices shown at checkout.",
+      "Payments and tax: Customers worldwide (including Taiwan, mainland China, and elsewhere) may pay with international cards via Lemon Squeezy or Paddle as Merchant of Record. The MoR is the seller of record for applicable sales tax / VAT. We do not offer WeChat Pay or Alipay. For invoices, email us; before a Taiwan studio or company is formed we may only provide MoR receipts.",
+      "Mainland China access: A WeChat official account may link here. We do not promise that all mainland home networks can reach international CDN/API, and we do not offer an ICP-filed domain unless a China entity is later established.",
+      "Disclaimer: Analysis is decision support only—not investment, tax, or platform-compliance advice. You must verify console actions yourself.",
+      "Contact: universelab01@gmail.com",
     ],
   },
   analyze: {
@@ -736,14 +938,21 @@ const en: Dictionary = {
   },
   checkout: {
     title: "Confirm & pay",
-    subtitle: "After payment, your analysis quota unlocks and you enter the Agent.",
-    payWithStripe: "Pay with Stripe",
+    subtitle: "USD worldwide. After payment, quota unlocks and you enter the Agent.",
+    payNow: "Pay with international card",
     demoPay: "Simulate successful payment (dev / demo)",
     processing: "Processing…",
     includes: "This plan includes",
     back: "Back to pricing",
     successRedirect: "Payment successful. Opening Agent…",
     unknownPlan: "Unknown plan. Please pick again on the pricing page.",
+    payHint:
+      "Lemon Squeezy / Paddle acts as Merchant of Record. TW, CN, and global sellers can use Visa/Mastercard. No WeChat Pay or Alipay yet.",
+    wechatHint: "WeChat in-app browser detected. Use “Open in browser” before paying for a higher success rate.",
+  },
+  wechatBanner: {
+    title: "Opened in WeChat",
+    body: "You can browse and try. To pay, open this page in your system browser—international card checkout often fails inside WeChat.",
   },
 };
 

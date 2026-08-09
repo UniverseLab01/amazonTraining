@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/i18n/context";
-import { activatePlan, getStripeLink } from "@/lib/plan";
+import { activatePlan, getPaymentLink } from "@/lib/plan";
+import { isWeChatBrowser } from "@/i18n/context";
 import type { PlanId } from "@/i18n/types";
 
 function readPlan(): PlanId | null {
@@ -20,6 +21,7 @@ export default function CheckoutPage() {
   const [planId, setPlanId] = useState<PlanId | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [inWeChat, setInWeChat] = useState(false);
 
   useEffect(() => {
     const plan = readPlan();
@@ -29,6 +31,7 @@ export default function CheckoutPage() {
       return;
     }
     setPlanId(plan);
+    setInWeChat(isWeChatBrowser());
   }, []);
 
   const plan = useMemo(
@@ -45,11 +48,10 @@ export default function CheckoutPage() {
     }, 600);
   }
 
-  function payStripe() {
+  function payNow() {
     if (planId !== "starter" && planId !== "pro") return;
-    const link = getStripeLink(planId);
+    const link = getPaymentLink(planId);
     if (link) {
-      // After Stripe Payment Link, configure success URL to /analyze/?plan=...
       window.location.href = link;
       return;
     }
@@ -91,6 +93,11 @@ export default function CheckoutPage() {
           {t.checkout.title}
         </h1>
         <p className="mt-3 text-[15px] text-mist-300">{t.checkout.subtitle}</p>
+        {inWeChat ? (
+          <p className="mt-4 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-[13px] text-mist-200">
+            {t.checkout.wechatHint}
+          </p>
+        ) : null}
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
           <div className="flex items-end justify-between gap-4">
@@ -115,15 +122,16 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 disabled={busy}
-                onClick={payStripe}
+                onClick={payNow}
                 className="flex w-full justify-center rounded-full bg-mist-50 px-4 py-3 text-sm font-medium text-ink-950 disabled:opacity-50"
               >
                 {busy
                   ? t.checkout.processing
-                  : getStripeLink(planId === "starter" || planId === "pro" ? planId : "starter")
-                    ? t.checkout.payWithStripe
+                  : getPaymentLink(planId === "starter" || planId === "pro" ? planId : "starter")
+                    ? t.checkout.payNow
                     : t.checkout.demoPay}
               </button>
+              <p className="text-[12px] leading-relaxed text-mist-400">{t.checkout.payHint}</p>
             </div>
           )}
         </div>

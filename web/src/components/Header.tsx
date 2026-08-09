@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { WeChatBanner } from "@/components/WeChatBanner";
 import { useI18n } from "@/i18n/context";
 
 const links = [
   { href: "#pain", key: "pain" as const },
   { href: "#about", key: "about" as const },
+  { href: "#agents", key: "agents" as const },
   { href: "#cases", key: "cases" as const },
   { href: "#pricing", key: "pricing" as const },
   { href: "#faq", key: "faq" as const },
@@ -32,12 +34,13 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
+      <WeChatBanner />
       <div className="mx-auto flex h-16 max-w-content items-center justify-between px-5 md:h-[4.25rem] md:px-8">
         <a href="#top" className="font-display text-[15px] font-semibold tracking-[0.04em] text-mist-50">
           Universe Lab
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
           {links.map((link) => (
             <a
               key={link.href}

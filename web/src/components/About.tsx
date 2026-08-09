@@ -13,6 +13,7 @@ export function About() {
           {t.about.title}
         </h2>
         <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-mist-300">{t.about.lead}</p>
+        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-mist-500">{t.about.independentNote}</p>
 
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
           {t.about.stats.map((stat) => (
