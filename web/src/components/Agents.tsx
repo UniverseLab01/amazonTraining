@@ -1,5 +1,8 @@
 "use client";
 
+/** Homepage teaser for multiple Agents. Not mounted yet — only ads is live.
+ *  To expand: add items in i18n dictionaries, then render <Agents /> on the home page. */
+
 import { useI18n } from "@/i18n/context";
 
 export function Agents() {

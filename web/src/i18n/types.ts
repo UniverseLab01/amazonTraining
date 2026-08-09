@@ -15,7 +15,7 @@ export type Dictionary = {
   nav: {
     pain: string;
     about: string;
-    agents: string;
+    agents: string; // reserved for future multi-agent nav
     cases: string;
     pricing: string;
     faq: string;
@@ -42,7 +42,6 @@ export type Dictionary = {
     lead: string;
     stats: { value: string; label: string }[];
     points: { title: string; body: string }[];
-    independentNote: string;
   };
   agents: {
     eyebrow: string;

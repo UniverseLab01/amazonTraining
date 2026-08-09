@@ -8,7 +8,6 @@ import { useI18n } from "@/i18n/context";
 const links = [
   { href: "#pain", key: "pain" as const },
   { href: "#about", key: "about" as const },
-  { href: "#agents", key: "agents" as const },
   { href: "#cases", key: "cases" as const },
   { href: "#pricing", key: "pricing" as const },
   { href: "#faq", key: "faq" as const },

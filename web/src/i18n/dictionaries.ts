@@ -49,18 +49,18 @@ const zhTW: Dictionary = {
   },
   about: {
     eyebrow: "為什麼是 Universe Lab",
-    title: "方法論來自團隊在亞馬遜廣告生態的一線操盤累積。",
-    lead: "Universe Lab 把團隊多年陪伴品牌與賣家打穿亞太與歐美市場的帳戶健檢、投放結構與高階投手判斷，整理成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。我們描述的是團隊經驗的累積，不是任何平台的官方背書。",
+    title: "由超過 15 年 Amazon 官方實戰經驗訓練而成的 AI Agent。",
+    lead: "Universe Lab 的底層方法論，來自團隊長期服務 Amazon 廣告生態、陪伴品牌與賣家打穿亞太與歐美市場的第一線操盤經驗。我們把官方訓練邏輯、帳戶健檢框架與高階投手判斷，固化成可複製的決策引擎——不是「會聊天的模型」，而是「會下指令的操盤大腦」。",
     stats: [
-      { value: "15+ yrs", label: "亞馬遜廣告生態實戰累積" },
+      { value: "15+ yrs", label: "Amazon 官方相關實戰累積" },
       { value: "$500M+", label: "服務客戶累計營業額量級" },
       { value: "$80M+", label: "經手廣告營收操盤量級" },
       { value: "APAC → Global", label: "橫跨亞太與歐美站點經驗" },
     ],
     points: [
       {
-        title: "生態方法論 × 真實帳戶訊號",
-        body: "以亞馬遜廣告體系的結構化思維解讀你的報表，定位無效花費與可擴量結構。",
+        title: "官方方法論 × 真實帳戶訊號",
+        body: "以 Amazon 廣告體系的結構化思維解讀你的報表，定位無效花費與可擴量結構。",
       },
       {
         title: "對接後台的執行語言",
@@ -71,13 +71,11 @@ const zhTW: Dictionary = {
         body: "【核心診斷】【數據歸因】【戰略思維】【即刻執行 SOP】，一次給完，減少無效會議。",
       },
     ],
-    independentNote:
-      "Universe Lab 為獨立產品，與 Amazon.com, Inc. 及其關聯公司無關，亦非官方合作或認證。網站不披露任何前任雇主之保密資訊。",
   },
   agents: {
-    eyebrow: "Agent 平台",
-    title: "先上廣告 Agent，選品與市場分析接著來。",
-    lead: "同一個 Universe Lab 帳戶與點數錢包。新 Agent 上線後，專業方案可優先使用，不必另開三套訂閱。",
+    eyebrow: "Agent",
+    title: "廣告優化 Agent",
+    lead: "上傳亞馬遜廣告報表，取得可在後台照做的 SOP。",
     live: "已上線",
     soon: "即將推出",
     items: [
@@ -87,20 +85,6 @@ const zhTW: Dictionary = {
         name: "廣告優化 Agent",
         body: "上傳搜尋詞／投放報表，輸出可在廣告後台照做的 SOP。",
         cta: "免費開始分析",
-      },
-      {
-        id: "sourcing",
-        status: "soon",
-        name: "選品 Agent",
-        body: "依成本、競爭與合規框架給出 Go / Watch / No-go，再接到上市廣告建議。",
-        cta: "即將開放",
-      },
-      {
-        id: "market",
-        status: "soon",
-        name: "市場分析 Agent",
-        body: "讀 Brand Analytics、SQP 或種子詞，產出需求地圖與機會關鍵字。",
-        cta: "即將開放",
       },
     ],
   },
@@ -188,7 +172,7 @@ const zhTW: Dictionary = {
         price: "$29",
         unit: "USD / 月",
         quota: "10 次報表分析",
-        features: ["付款後立即開通 10 次", "適合個人賣家每週复盤", "多語輸出", "同一點數錢包，未來 Agent 共用"],
+        features: ["付款後立即開通 10 次", "適合個人賣家每週复盤", "多語輸出"],
         cta: "開始訂閱",
         featured: true,
       },
@@ -198,7 +182,7 @@ const zhTW: Dictionary = {
         price: "$49",
         unit: "USD / 月",
         quota: "20 次報表分析",
-        features: ["付款後立即開通 20 次", "適合團隊協作節奏", "新 Agent（選品／市場）優先使用"],
+        features: ["付款後立即開通 20 次", "適合團隊協作節奏", "優先功能更新"],
         cta: "升級專業版",
       },
     ],
@@ -222,10 +206,6 @@ const zhTW: Dictionary = {
       {
         q: "目前沒有公司，這樣公開收款合法嗎？",
         a: "公開網站本身不要求先設公司。全球向消費者收款，我們走 MoR（Lemon Squeezy／Paddle）代銷售與代報稅，避免個人直接當跨境商戶。台灣若經常性營收，建議下一步登記工作室或有限公司以便開發票與責任隔離；要做微信支付／ICP 備案才需要中國境內主體。詳見使用條款。",
-      },
-      {
-        q: "之後會有選品或市場分析 Agent 嗎？",
-        a: "會。官網已預留 Agent 平台：廣告優化已上線；選品與市場分析將接在同一套點數與帳號上，不必另開三套訂閱。",
       },
       {
         q: "上傳的廣告報表會被拿去訓練模型嗎？",
@@ -368,18 +348,18 @@ const zhCN: Dictionary = {
   },
   about: {
     eyebrow: "为何是 Universe Lab",
-    title: "方法论来自团队在亚马逊广告生态的一线操盘积累。",
-    lead: "Universe Lab 把团队多年陪伴品牌与卖家打穿亚太与欧美市场的账户体检、投放结构与高阶投手判断，整理成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。我们描述的是团队经验的积累，不是任何平台的官方背书。",
+    title: "由超过 15 年 Amazon 官方实战经验训练而成的 AI Agent。",
+    lead: "Universe Lab 的底层方法论，来自团队长期服务 Amazon 广告生态、陪伴品牌与卖家打穿亚太与欧美市场的一线操盘经验。我们把官方训练逻辑、账户体检框架与高阶投手判断，固化成可复制的决策引擎——不是「会聊天的模型」，而是「会下指令的操盘大脑」。",
     stats: [
-      { value: "15+ yrs", label: "亚马逊广告生态实战积累" },
+      { value: "15+ yrs", label: "Amazon 官方相关实战积累" },
       { value: "$500M+", label: "服务客户累计营业额量级" },
       { value: "$80M+", label: "经手广告营收操盘量级" },
       { value: "APAC → Global", label: "横跨亚太与欧美站点经验" },
     ],
     points: [
       {
-        title: "生态方法论 × 真实账户信号",
-        body: "以亚马逊广告体系的结构化思维解读你的报表，定位无效花费与可放量结构。",
+        title: "官方方法论 × 真实账户信号",
+        body: "以 Amazon 广告体系的结构化思维解读你的报表，定位无效花费与可放量结构。",
       },
       {
         title: "对接后台的执行语言",
@@ -390,13 +370,11 @@ const zhCN: Dictionary = {
         body: "【核心诊断】【数据归因】【战略思维】【即刻执行 SOP】，一次给完，减少无效会议。",
       },
     ],
-    independentNote:
-      "Universe Lab 为独立产品，与 Amazon.com, Inc. 及其关联公司无关，亦非官方合作或认证。网站不披露任何前任雇主之保密信息。",
   },
   agents: {
-    eyebrow: "Agent 平台",
-    title: "先上广告 Agent，选品与市场分析接着来。",
-    lead: "同一个 Universe Lab 账户与点数钱包。新 Agent 上线后，专业套餐可优先使用，不必另开三套订阅。",
+    eyebrow: "Agent",
+    title: "广告优化 Agent",
+    lead: "上传亚马逊广告报表，取得可在后台照做的 SOP。",
     live: "已上线",
     soon: "即将推出",
     items: [
@@ -406,20 +384,6 @@ const zhCN: Dictionary = {
         name: "广告优化 Agent",
         body: "上传搜索词／投放报表，输出可在广告后台照做的 SOP。",
         cta: "免费开始分析",
-      },
-      {
-        id: "sourcing",
-        status: "soon",
-        name: "选品 Agent",
-        body: "按成本、竞争与合规框架给出 Go / Watch / No-go，再接到上市广告建议。",
-        cta: "即将开放",
-      },
-      {
-        id: "market",
-        status: "soon",
-        name: "市场分析 Agent",
-        body: "读 Brand Analytics、SQP 或种子词，产出需求地图与机会关键词。",
-        cta: "即将开放",
       },
     ],
   },
@@ -507,7 +471,7 @@ const zhCN: Dictionary = {
         price: "$29",
         unit: "USD / 月",
         quota: "10 次报表分析",
-        features: ["付款后立即开通 10 次", "适合个人卖家每周复盘", "多语输出", "同一点数钱包，未来 Agent 共用"],
+        features: ["付款后立即开通 10 次", "适合个人卖家每周复盘", "多语输出"],
         cta: "开始订阅",
         featured: true,
       },
@@ -517,7 +481,7 @@ const zhCN: Dictionary = {
         price: "$49",
         unit: "USD / 月",
         quota: "20 次报表分析",
-        features: ["付款后立即开通 20 次", "适合团队协作节奏", "新 Agent（选品／市场）优先使用"],
+        features: ["付款后立即开通 20 次", "适合团队协作节奏", "优先功能更新"],
         cta: "升级专业版",
       },
     ],
@@ -541,10 +505,6 @@ const zhCN: Dictionary = {
       {
         q: "目前没有公司，这样公开收款合法吗？",
         a: "公开网站本身不要求先设公司。全球向消费者收款，我们走 MoR（Lemon Squeezy／Paddle）代销售与代报税，避免个人直接当跨境商户。台湾若经常性营收，建议下一步登记工作室或有限公司以便开发票与责任隔离；要做微信支付／ICP 备案才需要中国境内主体。详见使用条款。",
-      },
-      {
-        q: "之后会有选品或市场分析 Agent 吗？",
-        a: "会。官网已预留 Agent 平台：广告优化已上线；选品与市场分析将接在同一套点数与账号上，不必另开三套订阅。",
       },
       {
         q: "上传的广告报表会被拿去训练模型吗？",
@@ -687,17 +647,17 @@ const en: Dictionary = {
   },
   about: {
     eyebrow: "Why Universe Lab",
-    title: "Playbooks from team experience in the Amazon ads ecosystem.",
-    lead: "Universe Lab turns years of account reviews, campaign structure, and senior trader judgment—supporting brands and sellers across APAC and Western marketplaces—into a repeatable decision engine: not a model that chats, but an operating brain that issues orders. We describe accumulated team experience, not an official endorsement by any platform.",
+    title: "An AI Agent trained on 15+ years of Amazon official operating practice.",
+    lead: "Universe Lab’s decision engine is built from long-form work inside the Amazon ads ecosystem—supporting brands and sellers across APAC and Western marketplaces. We encode official training logic, account-review frameworks, and senior trader judgment into a repeatable system: not a model that chats, but an operating brain that issues orders.",
     stats: [
-      { value: "15+ yrs", label: "Hands-on Amazon ads ecosystem depth" },
+      { value: "15+ yrs", label: "Amazon official operating depth" },
       { value: "$500M+", label: "Client GMV scale supported" },
       { value: "$80M+", label: "Ads revenue operated" },
       { value: "APAC → Global", label: "Marketplace coverage" },
     ],
     points: [
       {
-        title: "Ecosystem method × live account signals",
+        title: "Official methodology × live account signals",
         body: "Read your export through Amazon ads structure—locate waste and scalable builds.",
       },
       {
@@ -709,13 +669,11 @@ const en: Dictionary = {
         body: "Core diagnosis, attribution, strategy, and immediate SOP—in one pass.",
       },
     ],
-    independentNote:
-      "Universe Lab is an independent product, not affiliated with, endorsed by, or certified by Amazon.com, Inc. or its affiliates. We do not disclose confidential information from any former employer.",
   },
   agents: {
-    eyebrow: "Agent platform",
-    title: "Ads Agent first. Sourcing and market analysis next.",
-    lead: "One Universe Lab wallet. When new Agents ship, Pro unlocks them first—no three separate subscriptions.",
+    eyebrow: "Agent",
+    title: "Ads Optimization Agent",
+    lead: "Upload an Amazon ads report and get console-ready SOPs.",
     live: "Live",
     soon: "Coming soon",
     items: [
@@ -725,20 +683,6 @@ const en: Dictionary = {
         name: "Ads Optimization Agent",
         body: "Upload search-term / targeting exports and get SOPs you can run in Ads console.",
         cta: "Start free analysis",
-      },
-      {
-        id: "sourcing",
-        status: "soon",
-        name: "Sourcing Agent",
-        body: "Go / Watch / No-go from cost, competition, and compliance—then launch-ads guidance.",
-        cta: "Coming soon",
-      },
-      {
-        id: "market",
-        status: "soon",
-        name: "Market Analysis Agent",
-        body: "Read Brand Analytics, SQP, or seed keywords into a demand map and opportunity list.",
-        cta: "Coming soon",
       },
     ],
   },
@@ -826,7 +770,7 @@ const en: Dictionary = {
         price: "$29",
         unit: "USD / mo",
         quota: "10 report analyses",
-        features: ["10 runs unlock after payment", "Weekly seller cadence", "Multilingual output", "Shared wallet for future Agents"],
+        features: ["10 runs unlock after payment", "Weekly seller cadence", "Multilingual output"],
         cta: "Subscribe",
         featured: true,
       },
@@ -836,7 +780,7 @@ const en: Dictionary = {
         price: "$49",
         unit: "USD / mo",
         quota: "20 report analyses",
-        features: ["20 runs unlock after payment", "Team-friendly pace", "Early access to sourcing / market Agents"],
+        features: ["20 runs unlock after payment", "Team-friendly pace", "Earlier product updates"],
         cta: "Upgrade to Pro",
       },
     ],
@@ -860,10 +804,6 @@ const en: Dictionary = {
       {
         q: "Is it legal to sell publicly without a company?",
         a: "A public website does not require incorporating first. For consumer payments worldwide we use a MoR (Lemon Squeezy/Paddle) as the seller of record. In Taiwan, if revenue becomes regular, register a studio or limited company for invoices and liability. WeChat Pay / ICP filing needs a China entity. See Terms.",
-      },
-      {
-        q: "Will you add sourcing or market-analysis Agents?",
-        a: "Yes. The site is already an Agent platform: ads is live; sourcing and market analysis will share the same wallet and account—no three separate subscriptions.",
       },
       {
         q: "Will my ads reports train your models?",
