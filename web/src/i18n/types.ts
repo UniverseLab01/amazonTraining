@@ -74,7 +74,6 @@ export type Dictionary = {
     title: string;
     lead: string;
     currencyNote: string;
-    payNote: string;
     popular: string;
     plans: {
       id: PlanId;

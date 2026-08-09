@@ -153,8 +153,6 @@ const zhTW: Dictionary = {
     title: "全球統一定價以美金（USD）計價。",
     lead: "不分地區、不做匯率差價。你看到的美金價格，就是全球一致的結帳基準。",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote:
-      "全球統一以 USD 結帳。台灣、中國大陸與其他地區皆可使用國際信用卡／部分 Apple Pay，經 Lemon Squeezy 或 Paddle（Merchant of Record）代收款與報稅。暫不提供微信支付／支付寶（需中國境內主體）。尚未設立公司前，由 MoR 處理銷售稅，適合個人／工作室階段。",
     popular: "最受歡迎",
     plans: [
       {
@@ -436,8 +434,6 @@ const zhCN: Dictionary = {
     title: "全球统一定价以美元（USD）计价。",
     lead: "不分地区、不做汇率差价。你看到的美元价格，就是全球一致的结算基准。",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote:
-      "全球统一以 USD 结算。台湾、中国大陆与其他地区均可使用国际信用卡／部分 Apple Pay，经 Lemon Squeezy 或 Paddle（Merchant of Record）代收款与报税。暂不提供微信支付／支付宝（需中国境内主体）。尚未设立公司前，由 MoR 处理销售税，适合个人／工作室阶段。",
     popular: "最受欢迎",
     plans: [
       {
@@ -719,8 +715,6 @@ const en: Dictionary = {
     title: "One global price in USD.",
     lead: "No regional FX games. The USD price you see is the global checkout baseline.",
     currencyNote: "Currency: USD only · Global uniform pricing",
-    payNote:
-      "USD only, worldwide. Sellers in Taiwan, mainland China, and elsewhere can pay with international cards / some Apple Pay via Lemon Squeezy or Paddle (Merchant of Record). WeChat Pay and Alipay are not available yet (they need a China entity). Before incorporating, MoR handles sales tax—fit for an individual / studio stage.",
     popular: "Most popular",
     plans: [
       {

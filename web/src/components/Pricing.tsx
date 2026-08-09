@@ -59,8 +59,6 @@ export function Pricing() {
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-[13px] text-mist-400">{t.pricing.payNote}</p>
       </div>
     </section>
   );
