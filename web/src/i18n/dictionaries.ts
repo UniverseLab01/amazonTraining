@@ -150,16 +150,16 @@ const zhTW: Dictionary = {
   },
   pricing: {
     eyebrow: "方案價格",
-    title: "全球統一以美金（USD）計價。",
-    lead: "不分地區、不加匯率差價。你看到的美金價格，就是全球一致的結帳金額。",
-    currencyNote: "僅收 USD · 全球同一價格",
+    title: "台灣用戶以新台幣（TWD）結帳。",
+    lead: "價格對齊 Paddle 結帳顯示。繁中頁面以台幣標示；最終金額以 Paddle 付款頁為準。",
+    currencyNote: "顯示幣別：TWD · 由 Paddle 收款",
     popular: "最受歡迎",
     plans: [
       {
         id: "trial",
         name: "免費體驗",
-        price: "$0",
-        unit: "USD",
+        price: "NT$0",
+        unit: "TWD",
         quota: "2 次報表分析",
         features: ["完整四大區塊輸出", "支援 Excel / CSV", "立刻進入 Agent 分析"],
         cta: "免費開始使用",
@@ -167,8 +167,8 @@ const zhTW: Dictionary = {
       {
         id: "starter",
         name: "入門訂閱",
-        price: "$29",
-        unit: "USD / 月",
+        price: "NT$940",
+        unit: "TWD／月",
         quota: "10 次報表分析",
         features: ["付款後立刻開通 10 次", "適合個人賣家每週復盤", "多語輸出"],
         cta: "開始訂閱",
@@ -177,8 +177,8 @@ const zhTW: Dictionary = {
       {
         id: "pro",
         name: "專業訂閱",
-        price: "$49",
-        unit: "USD / 月",
+        price: "NT$1,580",
+        unit: "TWD／月",
         quota: "20 次報表分析",
         features: ["付款後立刻開通 20 次", "適合團隊協作節奏", "優先取得功能更新"],
         cta: "升級專業版",
@@ -191,7 +191,7 @@ const zhTW: Dictionary = {
     items: [
       {
         q: "怎麼收費？",
-        a: "全球統一以 USD 計價，透過 Lemon Squeezy 或 Paddle（Merchant of Record）收國際信用卡與部分 Apple Pay。大陸賣家請用境外卡（Visa／Mastercard 等）。暫不支援微信支付、支付寶。",
+        a: "透過 Paddle（Merchant of Record）收款。繁中頁以台幣（TWD）標示，對應約 USD 29／49 的方案；結帳支援 Visa／Mastercard 與部分 Apple Pay。最終金額以 Paddle 付款頁為準。",
       },
       {
         q: "這跟直接把報表貼給 ChatGPT 有什麼不同？",
@@ -224,7 +224,7 @@ const zhTW: Dictionary = {
     body: [
       "Universe Lab（以下稱「我們」）重視您的隱私。本條款說明我們如何蒐集、使用與保護您在使用本網站與 AI 分析服務時提供的資訊。",
       "我們可能處理的資料包括：聯絡資訊、訂閱狀態、網路 IP（用於免費額度防濫用），以及您主動上傳的報表。報表僅用於產出分析結果與維持服務運作。",
-      "付款由 Lemon Squeezy、Paddle 等 Merchant of Record 或信用卡收單方處理；我們不儲存完整卡號。MoR 可能依其隱私政策與當地法規處理稅務與帳單資料。",
+      "付費由 Paddle（Merchant of Record）或信用卡收單方處理；我們不儲存完整卡號。MoR 可能依其隱私政策與當地法規處理稅務與帳單資料。",
       "Universe Lab 目前由獨立營運者提供服務；之後若設立工作室或公司，本條款中的營運主體名稱會更新並公告。",
       "如需查詢、更正或刪除個人資料，請聯絡 universelab01@gmail.com。",
     ],
@@ -235,8 +235,8 @@ const zhTW: Dictionary = {
     body: [
       "使用 Universe Lab 即表示您同意本條款。本服務是獨立開發的軟體工具，協助賣家解讀自行上傳的廣告或其他營運報表。",
       "品牌與歸屬：Universe Lab 與 Amazon.com, Inc. 及其關係企業無關，不是官方產品、合作夥伴或認證方案。網站所稱方法論，是指團隊在亞馬遜廣告生態一線實務中自行整理的經驗，不含任何保密協議禁止揭露的雇主內部資訊。",
-      "服務範圍：目前提供廣告優化 Agent；選品、市場分析等 Agent 將陸續上線。免費額度依 IP 限制。付費方案以結帳頁標示的 USD 價格為準。",
-      "付款與稅務：全球用戶（含台灣、中國大陸及其他地區）可透過 Lemon Squeezy 或 Paddle 等 MoR 以國際卡支付。MoR 為法定賣方，並代為處理部分地區的銷售稅／VAT。我們暫不提供微信支付、支付寶。若需發票請先來信；在設立台灣工作室或公司前，可能僅能提供 MoR 收據。",
+      "服務範圍：目前提供廣告優化 Agent；選品、市場分析等 Agent 將陸續上線。免費額度依 IP 限制。付費方案以各語系標示幣別與 Paddle 結帳頁金額為準。",
+      "付款與稅務：全球用戶（含台灣、中國大陸及其他地區）可透過 Paddle（Merchant of Record）支付。結帳幣別依地區與語系顯示（例如台灣 TWD、大陸 CNY、全球 USD）。MoR 為法定賣方，並代為處理部分地區的銷售稅／VAT。Visa／Mastercard 為預設；支付寶需 Paddle 審核且商品需以 CNY 定價。微信支付不適用月費訂閱。若需發票請先來信；在設立台灣工作室或公司前，可能僅能提供 MoR 收據。",
       "中國大陸訪問：微信公眾號可外連本站。我們不保證所有大陸家用網路都能連到國際 CDN／API；也不提供 ICP 備案域名，除非未來設立境內主體。",
       "免責：分析結果僅供決策參考，不構成投資、稅務或平台合規保證。後台操作請自行核對。",
       "聯絡：universelab01@gmail.com",
@@ -262,8 +262,8 @@ const zhTW: Dictionary = {
   },
   checkout: {
     title: "確認方案並付款",
-    subtitle: "全球以 USD 計價。付款完成後開通分析次數，並進入 Agent。",
-    payNow: "使用國際卡付款",
+    subtitle: "以新台幣（TWD）顯示，經 Paddle 結帳。付款完成後開通分析次數，並進入 Agent。",
+    payNow: "前往 Paddle 付款",
     demoPay: "模擬付款成功（開發／示範用）",
     processing: "處理中…",
     includes: "本方案包含",
@@ -271,7 +271,7 @@ const zhTW: Dictionary = {
     successRedirect: "付款成功，正在進入 Agent…",
     unknownPlan: "找不到此方案，請回到價格頁重新選擇。",
     payHint:
-      "由 Lemon Squeezy／Paddle 以 Merchant of Record 收款。台灣、大陸與全球賣家皆可用 Visa／Mastercard 等國際卡；暫不支援微信支付與支付寶。",
+      "由 Paddle 以 Merchant of Record 收款。本頁以 TWD 標示；結帳支援 Visa／Mastercard 與部分 Apple Pay。最終金額以 Paddle 付款頁為準。",
     wechatHint: "偵測到微信內建瀏覽器。請用右上角選單「在瀏覽器打開」再付款，成功率較高。",
   },
   wechatBanner: {
@@ -430,16 +430,16 @@ const zhCN: Dictionary = {
   },
   pricing: {
     eyebrow: "套餐价格",
-    title: "全球统一以美元（USD）计价。",
-    lead: "不分地区、不加汇率差价。你看到的美元价格，就是全球统一的结账金额。",
-    currencyNote: "仅收 USD · 全球同一价格",
+    title: "简体页面以人民币（CNY）结账。",
+    lead: "价格对齐 Paddle 结账显示。简体页面以人民币标示；开通支付宝后，中国地址 + CNY 商品才会出现支付宝选项。最终金额以 Paddle 付款页为准。",
+    currencyNote: "显示币别：CNY · 由 Paddle 收款",
     popular: "最受欢迎",
     plans: [
       {
         id: "trial",
         name: "免费体验",
-        price: "$0",
-        unit: "USD",
+        price: "¥0",
+        unit: "CNY",
         quota: "2 次报表分析",
         features: ["完整四大区块输出", "支持 Excel / CSV", "立刻进入 Agent 分析"],
         cta: "免费开始使用",
@@ -447,8 +447,8 @@ const zhCN: Dictionary = {
       {
         id: "starter",
         name: "入门订阅",
-        price: "$29",
-        unit: "USD / 月",
+        price: "¥210",
+        unit: "CNY／月",
         quota: "10 次报表分析",
         features: ["付款后立刻开通 10 次", "适合个人卖家每周复盘", "多语输出"],
         cta: "开始订阅",
@@ -457,8 +457,8 @@ const zhCN: Dictionary = {
       {
         id: "pro",
         name: "专业订阅",
-        price: "$49",
-        unit: "USD / 月",
+        price: "¥350",
+        unit: "CNY／月",
         quota: "20 次报表分析",
         features: ["付款后立刻开通 20 次", "适合团队协作节奏", "优先获得功能更新"],
         cta: "升级专业版",
@@ -471,7 +471,7 @@ const zhCN: Dictionary = {
     items: [
       {
         q: "怎么收费？",
-        a: "全球统一以 USD 计价，通过 Lemon Squeezy 或 Paddle（Merchant of Record）收取国际信用卡和部分 Apple Pay。大陆卖家请使用境外卡（Visa／Mastercard 等）。暂不支持微信支付、支付宝。",
+        a: "通过 Paddle（Merchant of Record）收款。简体页以人民币（CNY）标示，对应约 USD 29／49 的方案。支持 Visa／Mastercard；支付宝需 Paddle 审核通过，且结账国家选中国、商品为 CNY。微信支付不支持月费订阅。最终金额以 Paddle 付款页为准。",
       },
       {
         q: "这跟直接把报表贴给 ChatGPT 有什么不同？",
@@ -504,7 +504,7 @@ const zhCN: Dictionary = {
     body: [
       "Universe Lab（以下简称「我们」）重视您的隐私。本政策说明我们如何收集、使用和保护您在使用本网站与 AI 分析服务时提供的信息。",
       "我们可能处理的数据包括：联系信息、订阅状态、网络 IP（用于免费额度防滥用），以及您主动上传的报表。报表仅用于产出分析结果与维持服务运转。",
-      "付款由 Lemon Squeezy、Paddle 等 Merchant of Record 或信用卡收单方处理；我们不存储完整卡号。MoR 可能按其隐私政策与当地法规处理税务与账单数据。",
+      "付款由 Paddle（Merchant of Record）或信用卡收单方处理；我们不存储完整卡号。MoR 可能按其隐私政策与当地法规处理税务与账单数据。",
       "Universe Lab 目前由独立运营者提供服务；之后若设立工作室或公司，本政策中的运营主体名称会更新并公告。",
       "如需查询、更正或删除个人数据，请联系 universelab01@gmail.com。",
     ],
@@ -515,8 +515,8 @@ const zhCN: Dictionary = {
     body: [
       "使用 Universe Lab 即表示您同意本条款。本服务是独立开发的软件工具，协助卖家解读自行上传的广告或其他运营报表。",
       "品牌与归属：Universe Lab 与 Amazon.com, Inc. 及其关联公司无关，不是官方产品、合作伙伴或认证方案。网站所称方法论，是指团队在亚马逊广告生态一线实务中自行整理的经验，不含任何保密协议禁止披露的雇主内部信息。",
-      "服务范围：目前提供广告优化 Agent；选品、市场分析等 Agent 将陆续上线。免费额度按 IP 限制。付费套餐以结账页标示的 USD 价格为准。",
-      "付款与税务：全球用户（含台湾、中国大陆及其他地区）可通过 Lemon Squeezy 或 Paddle 等 MoR 以国际卡支付。MoR 为法定卖方，并代为处理部分地区的销售税／VAT。我们暂不提供微信支付、支付宝。如需发票请先来信；在设立台湾工作室或公司前，可能仅能提供 MoR 收据。",
+      "服务范围：目前提供广告优化 Agent；选品、市场分析等 Agent 将陆续上线。免费额度按 IP 限制。付费套餐以各语系标示币别与 Paddle 结账页金额为准。",
+      "付款与税务：全球用户（含台湾、中国大陆及其他地区）可通过 Paddle（Merchant of Record）支付。结账币别依地区与语系显示（例如台湾 TWD、大陆 CNY、全球 USD）。MoR 为法定卖方，并代为处理部分地区的销售税／VAT。Visa／Mastercard 为默认；支付宝需 Paddle 审核且商品需以 CNY 定价。微信支付不适用于月费订阅。如需发票请先来信；在设立台湾工作室或公司前，可能仅能提供 MoR 收据。",
       "中国大陆访问：微信公众号可外链本站。我们不保证所有大陆家用网络都能连到国际 CDN／API；也不提供 ICP 备案域名，除非未来设立境内主体。",
       "免责：分析结果仅供决策参考，不构成投资、税务或平台合规保证。后台操作请自行核对。",
       "联系：universelab01@gmail.com",
@@ -542,8 +542,8 @@ const zhCN: Dictionary = {
   },
   checkout: {
     title: "确认套餐并付款",
-    subtitle: "全球以 USD 计价。付款完成后开通分析次数，并进入 Agent。",
-    payNow: "使用国际卡付款",
+    subtitle: "以人民币（CNY）显示，经 Paddle 结账。付款完成后开通分析次数，并进入 Agent。",
+    payNow: "前往 Paddle 付款",
     demoPay: "模拟付款成功（开发／演示用）",
     processing: "处理中…",
     includes: "本套餐包含",
@@ -551,7 +551,7 @@ const zhCN: Dictionary = {
     successRedirect: "付款成功，正在进入 Agent…",
     unknownPlan: "找不到此套餐，请回到价格页重新选择。",
     payHint:
-      "由 Lemon Squeezy／Paddle 作为 Merchant of Record 收款。台湾、大陆与全球卖家均可用 Visa／Mastercard 等国际卡；暂不支持微信支付与支付宝。",
+      "由 Paddle 作为 Merchant of Record 收款。本页以 CNY 标示；支持 Visa／Mastercard。支付宝需审核通过后才会出现。微信支付不支持月费订阅。最终金额以 Paddle 付款页为准。",
     wechatHint: "检测到微信内置浏览器。请点右上角菜单「在浏览器打开」再付款，成功率更高。",
   },
   wechatBanner: {
@@ -710,9 +710,9 @@ const en: Dictionary = {
   },
   pricing: {
     eyebrow: "Pricing",
-    title: "One global price, billed in USD.",
-    lead: "No regional markups and no FX spread. The USD price you see is what you pay at checkout, worldwide.",
-    currencyNote: "USD only · Same price worldwide",
+    title: "Global customers check out in USD.",
+    lead: "Prices match what Paddle shows for the English experience. Traditional Chinese uses TWD; Simplified Chinese uses CNY. The amount on the Paddle checkout page is final.",
+    currencyNote: "Display currency: USD · Collected by Paddle",
     popular: "Most popular",
     plans: [
       {
@@ -751,7 +751,7 @@ const en: Dictionary = {
     items: [
       {
         q: "How do you charge?",
-        a: "One global USD price, billed through Lemon Squeezy or Paddle (Merchant of Record) with international cards and some Apple Pay. Mainland sellers should use an overseas Visa or Mastercard. WeChat Pay and Alipay are not available yet.",
+        a: "Through Paddle (Merchant of Record). English shows USD ($29 / $49). Traditional Chinese shows TWD; Simplified Chinese shows CNY. Cards (Visa / Mastercard) and some Apple Pay are available. Alipay needs Paddle approval and CNY pricing with a China billing address. WeChat Pay does not support monthly subscriptions. The Paddle checkout amount is final.",
       },
       {
         q: "How is this different from pasting the report into ChatGPT?",
@@ -784,7 +784,7 @@ const en: Dictionary = {
     body: [
       "Universe Lab (“we”) respects your privacy. This policy explains how we collect, use, and protect information when you use our website and AI analysis services.",
       "We may process contact details, subscription status, network IP (to limit free-trial abuse), and report files you upload. Report data is used to deliver your analysis and run the service.",
-      "Payments are processed by Lemon Squeezy, Paddle, or similar Merchants of Record / card processors. We do not store full card numbers. The MoR may process tax and billing data under its own policy and local law.",
+      "Payments are processed by Paddle as Merchant of Record / card processors. We do not store full card numbers. The MoR may process tax and billing data under its own policy and local law.",
       "Universe Lab is currently run by an independent operator. If a studio or company is formed later, we will update and announce the legal entity name in this policy.",
       "To access, correct, or delete personal data, contact universelab01@gmail.com.",
     ],
@@ -795,8 +795,8 @@ const en: Dictionary = {
     body: [
       "By using Universe Lab, you agree to these terms. The service is independently developed software that helps sellers interpret ads or operations reports they upload themselves.",
       "Brand: Universe Lab is not affiliated with Amazon.com, Inc. or its affiliates, and is not an official product, partner, or certification. “Playbooks” means experience the team compiled from work in the Amazon ads ecosystem, excluding any confidential employer information.",
-      "Scope: The Ads Optimization Agent is live; sourcing and market-analysis Agents will follow. Free quota is limited by IP. Paid plans are the USD prices shown at checkout.",
-      "Payments and tax: Customers worldwide (including Taiwan, mainland China, and elsewhere) can pay with international cards via Lemon Squeezy or Paddle as Merchant of Record. The MoR is the seller of record for applicable sales tax / VAT. We do not offer WeChat Pay or Alipay. For invoices, email us; before a Taiwan studio or company is formed, we may only provide MoR receipts.",
+      "Scope: The Ads Optimization Agent is live; sourcing and market-analysis Agents will follow. Free quota is limited by IP. Paid plans follow the currency shown for each locale and the amount on the Paddle checkout page.",
+      "Payments and tax: Customers worldwide (including Taiwan, mainland China, and elsewhere) can pay via Paddle as Merchant of Record. Display currency follows locale (TWD for Traditional Chinese, CNY for Simplified Chinese, USD for English). The MoR is the seller of record for applicable sales tax / VAT. Visa / Mastercard are available by default; Alipay requires Paddle approval and CNY-priced products. WeChat Pay does not support monthly subscriptions. For invoices, email us; before a Taiwan studio or company is formed, we may only provide MoR receipts.",
       "Mainland China access: A WeChat official account may link here. We do not guarantee that every mainland home network can reach international CDN/API, and we do not offer an ICP-filed domain unless a China entity is later established.",
       "Disclaimer: Analysis is decision support only—not investment, tax, or platform-compliance advice. Verify console actions yourself.",
       "Contact: universelab01@gmail.com",
@@ -822,8 +822,8 @@ const en: Dictionary = {
   },
   checkout: {
     title: "Confirm and pay",
-    subtitle: "Priced in USD worldwide. After payment, your quota unlocks and you enter the Agent.",
-    payNow: "Pay with an international card",
+    subtitle: "Shown in USD and billed through Paddle. After payment, your quota unlocks and you enter the Agent.",
+    payNow: "Continue to Paddle",
     demoPay: "Simulate successful payment (dev / demo)",
     processing: "Processing…",
     includes: "This plan includes",
@@ -831,7 +831,7 @@ const en: Dictionary = {
     successRedirect: "Payment successful. Opening the Agent…",
     unknownPlan: "We couldn’t find that plan. Please choose again on the pricing page.",
     payHint:
-      "Lemon Squeezy / Paddle acts as Merchant of Record. Sellers in Taiwan, mainland China, and worldwide can pay with Visa or Mastercard. WeChat Pay and Alipay are not available yet.",
+      "Paddle acts as Merchant of Record. This page shows USD. Cards (Visa / Mastercard) and some Apple Pay are supported. The amount on the Paddle checkout page is final.",
     wechatHint:
       "You’re in WeChat’s in-app browser. Tap “Open in browser” in the top-right menu before paying—success rates are much higher.",
   },
