@@ -25,6 +25,8 @@ from app.services.ip_quota import (
     trial_status,
 )
 from app.services.llm_analyzer import AdsAnalyzer
+from app.services.paid_entitlements import get_entitlement as get_paid_entitlement
+from app.services.paddle_webhook import handle_paddle_event, verify_paddle_signature
 from app.services.report_parser import parse_uploaded_report
 
 logging.basicConfig(level=logging.INFO)
@@ -65,7 +67,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=get_settings().cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -87,6 +89,14 @@ class TrialQuotaResponse(BaseModel):
     used: int
     remaining: int
     allowed: bool
+
+
+class PaidEntitlementResponse(BaseModel):
+    email: str
+    plan: str
+    quota: int
+    remaining: int
+    updated_at: Optional[str] = None
 
 
 def _get_analyzer() -> AdsAnalyzer:
@@ -224,6 +234,42 @@ def get_trial_quota(request: Request):
         remaining=int(status["remaining"]),
         allowed=bool(status["allowed"]),
     )
+
+
+@app.get("/api/paid-entitlement", response_model=PaidEntitlementResponse)
+def paid_entitlement(email: str):
+    """依結帳 email 查詢伺服器端付費額度（Paddle webhook 寫入後可用）。"""
+    entry = get_paid_entitlement(email)
+    if not entry:
+        raise HTTPException(status_code=404, detail="找不到此 email 的付費方案")
+    return PaidEntitlementResponse(
+        email=str(entry["email"]),
+        plan=str(entry["plan"]),
+        quota=int(entry["quota"]),
+        remaining=int(entry["remaining"]),
+        updated_at=entry.get("updated_at"),
+    )
+
+
+@app.post("/api/webhooks/paddle")
+async def paddle_webhook(request: Request):
+    """Paddle Billing webhook：transaction.completed / subscription.* → 開通額度。"""
+    import json as _json
+
+    raw = await request.body()
+    sig = request.headers.get("Paddle-Signature") or request.headers.get("paddle-signature")
+    if not verify_paddle_signature(raw, sig):
+        raise HTTPException(status_code=401, detail="Invalid Paddle signature")
+    try:
+        payload = _json.loads(raw.decode("utf-8"))
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid JSON: {e}") from e
+    result = handle_paddle_event(payload if isinstance(payload, dict) else {})
+    if not result.get("ok") and result.get("error") == "missing_email_or_plan":
+        # 回 200 避免 Paddle 無限重試；錯誤已記 log，待補 price id mapping
+        logger.warning("Paddle webhook not applied: %s", result)
+        return result
+    return result
 
 
 @app.post("/api/analyze", response_model=AnalyzeResponse)

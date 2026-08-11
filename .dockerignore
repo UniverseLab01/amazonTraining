@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets & caches
+.env
+uploads/
+data/embeddings_cache/
+data/ip_trial_usage.json
+data/ip_trial_usage.json.tmp
+data/paid_entitlements.json
+data/paid_entitlements.json.tmp
+
+# Frontend
+web/node_modules/
+web/.next/
+web/out/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

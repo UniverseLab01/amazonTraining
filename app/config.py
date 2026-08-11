@@ -36,6 +36,25 @@ class Settings(BaseSettings):
     max_upload_mb: int = 20
     trial_limit_per_ip: int = 2
 
+    # CORS：逗號分隔正式官網來源，例如 https://universelab.com,https://www.universelab.com
+    allowed_origins: str = "*"
+
+    # Paddle Billing webhook + price IDs（pri_...）
+    paddle_webhook_secret: str = ""
+    paddle_price_starter_usd: str = ""
+    paddle_price_starter_twd: str = ""
+    paddle_price_starter_cny: str = ""
+    paddle_price_pro_usd: str = ""
+    paddle_price_pro_twd: str = ""
+    paddle_price_pro_cny: str = ""
+
+    @property
+    def cors_origins(self) -> list[str]:
+        raw = (self.allowed_origins or "*").strip()
+        if raw == "*":
+            return ["*"]
+        return [o.strip() for o in raw.split(",") if o.strip()]
+
     @property
     def knowledge_file(self) -> Path:
         path = Path(self.knowledge_path)

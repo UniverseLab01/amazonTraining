@@ -1,0 +1,25 @@
+# Cloudflare Pages（靜態 export）
+# Dashboard → Workers & Pages → Create → Connect GitHub → UniverseLab01/amazonTraining
+#
+# Build settings:
+#   Framework preset: Next.js (Static HTML Export) 或 None
+#   Root directory:   web
+#   Build command:    npm ci && npm run build
+#   Build output:     out
+#   Node version:     20
+#
+# Environment variables (Production):
+#   NEXT_PUBLIC_API_URL=https://api.你的域名
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_USD=...
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_TWD=...
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_CNY=...
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_USD=...
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_TWD=...
+#   NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_CNY=...
+#
+# Custom domain: 在 Pages → Custom domains 綁定，DNS 用 Cloudflare Proxy。
+# Email Routing: Cloudflare → Email → Email Routing → 轉到你的 Gmail。
+
+name = "universe-lab-web"
+compatibility_date = "2026-08-01"
+pages_build_output_dir = "out"

@@ -1,4 +1,5 @@
 import type { PlanId } from "@/i18n/types";
+import type { Locale } from "@/i18n/types";
 
 export type PlanEntitlement = {
   id: PlanId;
@@ -68,8 +69,46 @@ export function getApiBase(): string {
   return process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
 }
 
-/** Prefer Paddle MoR links (supports localized currency / Alipay path); LS then Stripe as fallback. */
-export function getPaymentLink(id: "starter" | "pro"): string | null {
+type CurrencyKey = "usd" | "twd" | "cny";
+
+function currencyForLocale(locale?: Locale): CurrencyKey {
+  if (locale === "zh-TW") return "twd";
+  if (locale === "zh-CN") return "cny";
+  return "usd";
+}
+
+function envCheckout(plan: "starter" | "pro", currency: CurrencyKey): string | undefined {
+  const table: Record<"starter" | "pro", Record<CurrencyKey, string | undefined>> = {
+    starter: {
+      usd: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_USD,
+      twd: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_TWD,
+      cny: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER_CNY,
+    },
+    pro: {
+      usd: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_USD,
+      twd: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_TWD,
+      cny: process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_PRO_CNY,
+    },
+  };
+  return table[plan][currency]?.trim() || undefined;
+}
+
+/**
+ * Locale → currency checkout link for Alipay path:
+ * zh-CN must use CNY link (Alipay only shows for China + CNY).
+ * Fallback order: locale currency → generic STARTER/PRO → LS → Stripe.
+ */
+export function getPaymentLink(id: "starter" | "pro", locale?: Locale): string | null {
+  const currency = currencyForLocale(locale);
+  const localized = envCheckout(id, currency);
+  if (localized) return localized;
+
+  // fallbacks across currencies (prefer matching product family)
+  for (const c of [currency, "usd", "twd", "cny"] as CurrencyKey[]) {
+    const v = envCheckout(id, c);
+    if (v) return v;
+  }
+
   if (id === "starter") {
     return (
       process.env.NEXT_PUBLIC_PADDLE_CHECKOUT_STARTER ||

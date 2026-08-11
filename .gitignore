@@ -12,6 +12,8 @@ uploads/*
 data/embeddings_cache/
 data/ip_trial_usage.json
 data/ip_trial_usage.json.tmp
+data/paid_entitlements.json
+data/paid_entitlements.json.tmp
 .DS_Store
 *.xlsx
 *.xls

@@ -18,7 +18,7 @@ function readPlan(): PlanId | null {
 }
 
 export default function CheckoutPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [planId, setPlanId] = useState<PlanId | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -40,6 +40,11 @@ export default function CheckoutPage() {
     [t, planId],
   );
 
+  const paymentLink = useMemo(() => {
+    if (planId !== "starter" && planId !== "pro") return null;
+    return getPaymentLink(planId, locale);
+  }, [planId, locale]);
+
   function completeAndGo(id: "starter" | "pro") {
     setBusy(true);
     activatePlan(id, { replace: true });
@@ -51,9 +56,8 @@ export default function CheckoutPage() {
 
   function payNow() {
     if (planId !== "starter" && planId !== "pro") return;
-    const link = getPaymentLink(planId);
-    if (link) {
-      window.location.href = link;
+    if (paymentLink) {
+      window.location.href = paymentLink;
       return;
     }
     completeAndGo(planId);
@@ -62,7 +66,7 @@ export default function CheckoutPage() {
   if (planId === null) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-ink-950 text-mist-300">
-        …
+        Loading…
       </div>
     );
   }
@@ -127,11 +131,7 @@ export default function CheckoutPage() {
                 onClick={payNow}
                 className="flex w-full justify-center rounded-full bg-mist-50 px-4 py-3 text-sm font-medium text-ink-950 disabled:opacity-50"
               >
-                {busy
-                  ? t.checkout.processing
-                  : getPaymentLink(planId === "starter" || planId === "pro" ? planId : "starter")
-                    ? t.checkout.payNow
-                    : t.checkout.demoPay}
+                {busy ? t.checkout.processing : paymentLink ? t.checkout.payNow : t.checkout.demoPay}
               </button>
               <p className="text-[12px] leading-relaxed text-mist-400">{t.checkout.payHint}</p>
             </div>
