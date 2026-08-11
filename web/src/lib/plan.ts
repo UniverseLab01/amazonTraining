@@ -9,12 +9,55 @@ export type PlanEntitlement = {
 };
 
 const STORAGE_KEY = "ul-plan-entitlement";
+const EMAIL_KEY = "ul-billing-email";
 
 export const PLAN_QUOTA: Record<PlanId, number> = {
   trial: 2,
   starter: 10,
   pro: 20,
 };
+
+export function getBillingEmail(): string {
+  if (typeof window === "undefined") return "";
+  return (window.localStorage.getItem(EMAIL_KEY) || "").trim();
+}
+
+export function setBillingEmail(email: string): string {
+  const next = email.trim().toLowerCase();
+  if (typeof window !== "undefined") {
+    if (next) window.localStorage.setItem(EMAIL_KEY, next);
+    else window.localStorage.removeItem(EMAIL_KEY);
+  }
+  return next;
+}
+
+export function writeEntitlement(next: PlanEntitlement): PlanEntitlement {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  }
+  return next;
+}
+
+export async function syncPaidEntitlement(email: string): Promise<PlanEntitlement | null> {
+  const key = email.trim().toLowerCase();
+  if (!key) return null;
+  try {
+    const res = await fetch(`${getApiBase()}/api/paid-entitlement?email=${encodeURIComponent(key)}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (data.plan !== "starter" && data.plan !== "pro") return null;
+    const next: PlanEntitlement = {
+      id: data.plan,
+      quota: Number(data.quota) || PLAN_QUOTA[data.plan as PlanId],
+      remaining: Number(data.remaining) || 0,
+      activatedAt: data.updated_at || new Date().toISOString(),
+    };
+    setBillingEmail(key);
+    return writeEntitlement(next);
+  } catch {
+    return null;
+  }
+}
 
 export function getEntitlement(): PlanEntitlement | null {
   if (typeof window === "undefined") return null;

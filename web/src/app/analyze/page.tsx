@@ -9,7 +9,11 @@ import {
   activatePlan,
   consumeOne,
   getApiBase,
+  getBillingEmail,
   getEntitlement,
+  setBillingEmail,
+  syncPaidEntitlement,
+  writeEntitlement,
   type PlanEntitlement,
 } from "@/lib/plan";
 import type { PlanId } from "@/i18n/types";
@@ -19,6 +23,11 @@ function readPlanParam(): PlanId | null {
   const plan = new URLSearchParams(window.location.search).get("plan");
   if (plan === "trial" || plan === "starter" || plan === "pro") return plan;
   return null;
+}
+
+function readEmailParam(): string {
+  if (typeof window === "undefined") return "";
+  return (new URLSearchParams(window.location.search).get("email") || "").trim();
 }
 
 async function fetchTrialQuota(): Promise<{ remaining: number; limit: number; allowed: boolean } | null> {
@@ -36,6 +45,9 @@ export default function AnalyzePage() {
   const [entitlement, setEntitlementState] = useState<PlanEntitlement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [goal, setGoal] = useState("");
+  const [billingEmail, setBillingEmailState] = useState("");
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
@@ -43,15 +55,25 @@ export default function AnalyzePage() {
 
   useEffect(() => {
     const param = readPlanParam();
+    const emailFromUrl = readEmailParam();
+
     async function boot() {
+      if (emailFromUrl) setBillingEmail(emailFromUrl);
+      setBillingEmailState(getBillingEmail() || emailFromUrl);
+
       if (param === "starter" || param === "pro") {
+        // Paddle Success URL lands here — open plan immediately (don't bounce to checkout)
         const current = getEntitlement();
-        if (!current || current.id !== param) {
-          window.location.replace(`/checkout/?plan=${param}`);
-          return;
-        }
+        const activated =
+          current && current.id === param ? current : activatePlan(param, { replace: true });
         setPlanId(param);
-        setEntitlementState(current);
+        setEntitlementState(activated);
+
+        const email = getBillingEmail() || emailFromUrl;
+        if (email) {
+          const synced = await syncPaidEntitlement(email);
+          if (synced) setEntitlementState(synced);
+        }
         return;
       }
 
@@ -66,10 +88,7 @@ export default function AnalyzePage() {
           remaining: quota.remaining,
           activatedAt: new Date().toISOString(),
         };
-        // keep local mirror in sync with server
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem("ul-plan-entitlement", JSON.stringify(synced));
-        }
+        writeEntitlement(synced);
         setEntitlementState(synced);
       } else {
         setEntitlementState(activatePlan("trial"));
@@ -83,6 +102,23 @@ export default function AnalyzePage() {
     [file, entitlement, loading],
   );
 
+  async function onSyncEmail() {
+    const email = billingEmail.trim();
+    if (!email) return;
+    setSyncBusy(true);
+    setSyncMsg(null);
+    setBillingEmail(email);
+    const synced = await syncPaidEntitlement(email);
+    setSyncBusy(false);
+    if (synced) {
+      setPlanId(synced.id);
+      setEntitlementState(synced);
+      setSyncMsg(t.analyze.emailSynced);
+    } else {
+      setSyncMsg(t.analyze.emailSyncMiss);
+    }
+  }
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!file || !entitlement || entitlement.remaining <= 0) return;
@@ -91,10 +127,14 @@ export default function AnalyzePage() {
     setError(null);
     setResult(null);
 
+    const email = billingEmail.trim() || getBillingEmail();
+    if (email) setBillingEmail(email);
+
     const fd = new FormData();
     fd.append("file", file);
     fd.append("goal", goal);
     fd.append("plan", planId);
+    if (email) fd.append("email", email);
 
     try {
       const res = await fetch(`${getApiBase()}/api/analyze`, {
@@ -114,7 +154,16 @@ export default function AnalyzePage() {
           remaining: data.trial_remaining,
           activatedAt: entitlement.activatedAt,
         };
-        window.localStorage.setItem("ul-plan-entitlement", JSON.stringify(synced));
+        writeEntitlement(synced);
+        setEntitlementState(synced);
+      } else if (typeof data.paid_remaining === "number") {
+        const synced: PlanEntitlement = {
+          id: planId,
+          quota: typeof data.paid_quota === "number" ? data.paid_quota : entitlement.quota,
+          remaining: data.paid_remaining,
+          activatedAt: entitlement.activatedAt,
+        };
+        writeEntitlement(synced);
         setEntitlementState(synced);
       } else {
         setEntitlementState(consumeOne());
@@ -127,7 +176,6 @@ export default function AnalyzePage() {
       } else {
         setError(`${t.analyze.errorPrefix}：${msg}`);
       }
-      // refresh trial quota after 429
       if (planId === "trial") {
         const quota = await fetchTrialQuota();
         if (quota) {
@@ -138,6 +186,9 @@ export default function AnalyzePage() {
             activatedAt: new Date().toISOString(),
           });
         }
+      } else if (email) {
+        const synced = await syncPaidEntitlement(email);
+        if (synced) setEntitlementState(synced);
       }
     } finally {
       setLoading(false);
@@ -168,7 +219,9 @@ export default function AnalyzePage() {
         <p className="mt-3 text-[15px] text-mist-300">{t.analyze.subtitle}</p>
         {planId === "trial" ? (
           <p className="mt-2 text-[12px] text-mist-500">{t.analyze.ipQuotaHint}</p>
-        ) : null}
+        ) : (
+          <p className="mt-2 text-[12px] text-mist-500">{t.analyze.emailHint}</p>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3 text-[13px] text-mist-400">
           <span>
@@ -183,6 +236,27 @@ export default function AnalyzePage() {
             </span>
           ) : null}
         </div>
+
+        {planId !== "trial" ? (
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input
+              type="email"
+              value={billingEmail}
+              onChange={(e) => setBillingEmailState(e.target.value)}
+              placeholder={t.analyze.emailPlaceholder}
+              className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-mist-50 outline-none placeholder:text-mist-600 focus:border-white/25 sm:max-w-xs"
+            />
+            <button
+              type="button"
+              disabled={syncBusy || !billingEmail.trim()}
+              onClick={() => void onSyncEmail()}
+              className="rounded-full border border-white/15 px-4 py-2 text-[13px] text-mist-100 disabled:opacity-40"
+            >
+              {syncBusy ? t.analyze.emailSyncing : t.analyze.emailSync}
+            </button>
+          </div>
+        ) : null}
+        {syncMsg ? <p className="mt-2 text-[12px] text-mist-400">{syncMsg}</p> : null}
 
         {!entitlement || entitlement.remaining <= 0 ? (
           <div className="mt-8 rounded-[20px] border border-white/10 bg-[#111113] p-5 md:p-6">

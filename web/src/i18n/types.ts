@@ -133,6 +133,12 @@ export type Dictionary = {
     errorPrefix: string;
     dropHint: string;
     ipQuotaHint: string;
+    emailHint: string;
+    emailPlaceholder: string;
+    emailSync: string;
+    emailSyncing: string;
+    emailSynced: string;
+    emailSyncMiss: string;
   };
   checkout: {
     title: string;

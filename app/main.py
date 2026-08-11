@@ -25,6 +25,7 @@ from app.services.ip_quota import (
     trial_status,
 )
 from app.services.llm_analyzer import AdsAnalyzer
+from app.services.paid_entitlements import consume_one as consume_paid
 from app.services.paid_entitlements import get_entitlement as get_paid_entitlement
 from app.services.paddle_webhook import handle_paddle_event, verify_paddle_signature
 from app.services.report_parser import parse_uploaded_report
@@ -82,6 +83,8 @@ class AnalyzeResponse(BaseModel):
     plan: str = "trial"
     trial_remaining: Optional[int] = None
     trial_limit: Optional[int] = None
+    paid_remaining: Optional[int] = None
+    paid_quota: Optional[int] = None
 
 
 class TrialQuotaResponse(BaseModel):
@@ -278,6 +281,7 @@ async def analyze_report(
     file: UploadFile = File(..., description="Amazon Ads 報表 Excel/CSV"),
     goal: str = Form("", description="客戶優化目標"),
     plan: str = Form("trial", description="trial | starter | pro"),
+    email: str = Form("", description="結帳 email（付費額度同步）"),
 ):
     settings = get_settings()
     if not settings.has_valid_api_key():
@@ -299,13 +303,28 @@ async def analyze_report(
         request.client.host if request.client else "unknown",
     )
 
-    # 免費方案：後端依 IP 強制上限（預設 2 次）；付費方案暫不扣 IP（之後接金流 token）
+    # 免費方案：後端依 IP 強制上限（預設 2 次）
+    # 付費方案：若有 email 且 webhook 已開通，則依伺服器額度扣次
     trial_meta: Optional[dict] = None
+    paid_meta: Optional[dict] = None
+    billing_email = (email or "").strip().lower()
     if plan_key == "trial":
         try:
             assert_trial_available(ip)
         except PermissionError as e:
             raise HTTPException(status_code=429, detail=str(e)) from e
+    elif billing_email:
+        entry = get_paid_entitlement(billing_email)
+        if entry is not None:
+            if int(entry.get("remaining", 0)) <= 0:
+                raise HTTPException(
+                    status_code=429,
+                    detail="付費分析次數已用完，請續訂或升級方案。",
+                )
+            try:
+                paid_meta = consume_paid(billing_email)
+            except PermissionError as e:
+                raise HTTPException(status_code=429, detail=str(e)) from e
 
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_SUFFIX:
@@ -357,6 +376,8 @@ async def analyze_report(
         plan=plan_key,
         trial_remaining=int(trial_meta["remaining"]) if trial_meta else None,
         trial_limit=int(trial_meta["limit"]) if trial_meta else None,
+        paid_remaining=int(paid_meta["remaining"]) if paid_meta else None,
+        paid_quota=int(paid_meta["quota"]) if paid_meta else None,
     )
 
 
