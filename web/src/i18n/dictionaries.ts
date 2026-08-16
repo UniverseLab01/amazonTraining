@@ -208,7 +208,7 @@ const zhTW: Dictionary = {
     title: "企業方案與顧問諮詢。",
     lead: "來信告訴我們站點、品類與每月廣告花費，我們會回你適合的合作方式。",
     emailLabel: "聯絡信箱",
-    email: "universelab01@gmail.com",
+    email: "hello@universelabai.com",
     advisory: "企業／代理商可洽詢客製次數與私有化部署。",
   },
   footer: {
@@ -226,7 +226,7 @@ const zhTW: Dictionary = {
       "我們可能處理的資料包括：聯絡資訊、訂閱狀態、網路 IP（用於免費額度防濫用），以及您主動上傳的報表。報表僅用於產出分析結果與維持服務運作。",
       "付費由第三方金流服務商（Merchant of Record）處理；我們不儲存完整卡號。金流方可能依其隱私政策與當地法規處理稅務與帳單資料。",
       "Universe Lab 目前由獨立營運者提供服務；之後若設立工作室或公司，本條款中的營運主體名稱會更新並公告。",
-      "如需查詢、更正或刪除個人資料，請聯絡 universelab01@gmail.com。",
+      "如需查詢、更正或刪除個人資料，請聯絡 hello@universelabai.com。",
     ],
   },
   termsPage: {
@@ -239,7 +239,7 @@ const zhTW: Dictionary = {
       "付款與稅務：全球用戶可透過第三方金流服務商（Merchant of Record）支付。顯示幣別依語系／地區而定（例如台灣新台幣、大陸人民幣、全球美元）。金流方為法定賣方，並代為處理部分地區的銷售稅／VAT。結帳支援 Visa／Mastercard；部分地區可能提供支付寶等本地方式。微信支付不適用月費訂閱。若需發票請先來信；在設立台灣工作室或公司前，可能僅能提供金流收據。",
       "中國大陸訪問：微信公眾號可外連本站。我們不保證所有大陸家用網路都能連到國際 CDN／API；也不提供 ICP 備案域名，除非未來設立境內主體。",
       "免責：分析結果僅供決策參考，不構成投資、稅務或平台合規保證。後台操作請自行核對。",
-      "聯絡：universelab01@gmail.com",
+      "聯絡：hello@universelabai.com",
     ],
   },
   analyze: {
@@ -493,7 +493,7 @@ const zhCN: Dictionary = {
     title: "企业方案与顾问咨询。",
     lead: "来信告诉我们站点、品类和每月广告花费，我们会回复适合你的合作方式。",
     emailLabel: "联系邮箱",
-    email: "universelab01@gmail.com",
+    email: "hello@universelabai.com",
     advisory: "企业／代理商可咨询定制次数与私有化部署。",
   },
   footer: {
@@ -511,7 +511,7 @@ const zhCN: Dictionary = {
       "我们可能处理的数据包括：联系信息、订阅状态、网络 IP（用于免费额度防滥用），以及您主动上传的报表。报表仅用于产出分析结果与维持服务运转。",
       "付款由第三方支付服务商（Merchant of Record）处理；我们不存储完整卡号。支付方可能按其隐私政策与当地法规处理税务与账单数据。",
       "Universe Lab 目前由独立运营者提供服务；之后若设立工作室或公司，本政策中的运营主体名称会更新并公告。",
-      "如需查询、更正或删除个人数据，请联系 universelab01@gmail.com。",
+      "如需查询、更正或删除个人数据，请联系 hello@universelabai.com。",
     ],
   },
   termsPage: {
@@ -524,7 +524,7 @@ const zhCN: Dictionary = {
       "付款与税务：全球用户可通过第三方支付服务商（Merchant of Record）支付。显示币别依语系／地区而定（例如台湾新台币、大陆人民币、全球美元）。支付方为法定卖方，并代为处理部分地区的销售税／VAT。结账支持 Visa／Mastercard；部分地区可能提供支付宝等本地方式。微信支付不适用于月费订阅。如需发票请先来信；在设立台湾工作室或公司前，可能仅能提供支付收据。",
       "中国大陆访问：微信公众号可外链本站。我们不保证所有大陆家用网络都能连到国际 CDN／API；也不提供 ICP 备案域名，除非未来设立境内主体。",
       "免责：分析结果仅供决策参考，不构成投资、税务或平台合规保证。后台操作请自行核对。",
-      "联系：universelab01@gmail.com",
+      "联系：hello@universelabai.com",
     ],
   },
   analyze: {
@@ -778,7 +778,7 @@ const en: Dictionary = {
     title: "Enterprise plans and advisory.",
     lead: "Email your marketplace, category, and monthly ads spend. We’ll suggest the right way to start.",
     emailLabel: "Email",
-    email: "universelab01@gmail.com",
+    email: "hello@universelabai.com",
     advisory: "Enterprises and agencies: ask about custom quotas and private deployment.",
   },
   footer: {
@@ -796,7 +796,7 @@ const en: Dictionary = {
       "We may process contact details, subscription status, network IP (to limit free-trial abuse), and report files you upload. Report data is used to deliver your analysis and run the service.",
       "Payments are processed by a third-party Merchant of Record / card processor. We do not store full card numbers. The payment provider may process tax and billing data under its own policy and local law.",
       "Universe Lab is currently run by an independent operator. If a studio or company is formed later, we will update and announce the legal entity name in this policy.",
-      "To access, correct, or delete personal data, contact universelab01@gmail.com.",
+      "To access, correct, or delete personal data, contact hello@universelabai.com.",
     ],
   },
   termsPage: {
@@ -809,7 +809,7 @@ const en: Dictionary = {
       "Payments and tax: Customers worldwide can pay through a third-party Merchant of Record. Display currency follows locale (TWD, CNY, or USD). The payment provider is the seller of record for applicable sales tax / VAT. Visa / Mastercard are supported; local methods such as Alipay may be available in some regions. WeChat Pay is not available for monthly subscriptions. For invoices, email us; before a Taiwan studio or company is formed, we may only provide payment receipts.",
       "Mainland China access: A WeChat official account may link here. We do not guarantee that every mainland home network can reach international CDN/API, and we do not offer an ICP-filed domain unless a China entity is later established.",
       "Disclaimer: Analysis is decision support only—not investment, tax, or platform-compliance advice. Verify console actions yourself.",
-      "Contact: universelab01@gmail.com",
+      "Contact: hello@universelabai.com",
     ],
   },
   analyze: {
