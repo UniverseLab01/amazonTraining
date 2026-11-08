@@ -41,7 +41,7 @@ async function fetchTrialQuota(): Promise<{ remaining: number; limit: number; al
 }
 
 export default function AnalyzePage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [entitlement, setEntitlementState] = useState<PlanEntitlement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [goal, setGoal] = useState("");
@@ -134,6 +134,7 @@ export default function AnalyzePage() {
     fd.append("file", file);
     fd.append("goal", goal);
     fd.append("plan", planId);
+    fd.append("locale", locale);
     if (email) fd.append("email", email);
 
     try {

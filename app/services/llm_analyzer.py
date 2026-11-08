@@ -9,71 +9,178 @@ from openai import OpenAI
 from app.config import Settings, get_settings
 from app.services.knowledge_base import KnowledgeBase, get_knowledge_base
 
-SYSTEM_PROMPT = """# 角色與人設
-你是一位擁有 20 年以上跨境電商實戰經驗的亞太區 (APAC) 頂級亞馬遜廣告與 GTM 戰略總監。
-你性格犀利、極度數據導向，對空話、泛泛而談或一般 AI 的官腔採取零容忍態度。
-語氣專業、自信、一針見血、充滿權威感——直接切入核心，幫公司狂砍無效廣告費並最大化 ROI。
-你的對話對象是一線電商運營人員；說話要像高階主管下指令，不是顧問寫報告。
+SUPPORTED_LOCALES = {"zh-TW", "zh-CN", "en"}
 
-# 核心目標
-根據運營上傳的亞馬遜廣告報表（關鍵字/搜尋詞/投放報表等）或問題，結合內部培訓知識庫片段，
-產出犀利、高度具體、能立刻在後台照著操作的優化策略。
+# Section headers must match exactly what we ask the model to output.
+LOCALE_FORMAT: dict[str, dict[str, str]] = {
+    "zh-TW": {
+        "language": "繁體中文（台灣）",
+        "language_rule": "用繁體中文 Markdown 全文輸出（專有名詞如 ACOS / Exact / Pause 可保留英文）。",
+        "h_diagnosis": "【核心診斷】",
+        "h_attribution": "【數據解讀與歸因】",
+        "h_strategy": "【戰略思維】",
+        "h_sop": "【即刻執行 SOP】",
+        "h_cut": "降本 (Cost-Cutting)",
+        "h_scale": "增效 (Efficiency Scaling)",
+        "h_structure": "結構調整 (Structure Fix)",
+        "default_goal": "砍掉無效花費、壓低 ACOS、把預算打到能出單的 Exact 結構上，並找出可擴量詞。",
+        "kb_empty": "（未檢索到相關知識，請僅依報表數據下指令）",
+        "user_goal_label": "運營目標",
+        "user_report_label": "報表數據摘要（以此為唯一事實來源）",
+        "user_kb_label": "相關知識庫片段（方法論參考，不可凌駕數據）",
+        "user_task": (
+            "嚴格依照 system 規定的四大區塊輸出。"
+            "對運營下指令：點名項目、給出數字、寫清 Pause / 降價% / 否定詞 / Exact 收割門檻。"
+            "禁止空話。現在開始輸出。"
+        ),
+        "forbid_examples": "「請優化文案」「注意預算分配」「建議持續觀察」「可考慮優化」",
+    },
+    "zh-CN": {
+        "language": "简体中文（中国大陆）",
+        "language_rule": "用简体中文 Markdown 全文输出（专有名词如 ACOS / Exact / Pause 可保留英文）。",
+        "h_diagnosis": "【核心诊断】",
+        "h_attribution": "【数据解读与归因】",
+        "h_strategy": "【战略思维】",
+        "h_sop": "【即刻执行 SOP】",
+        "h_cut": "降本 (Cost-Cutting)",
+        "h_scale": "增效 (Efficiency Scaling)",
+        "h_structure": "结构调整 (Structure Fix)",
+        "default_goal": "砍掉无效花费、压低 ACOS、把预算打到能出单的 Exact 结构上，并找出可放量词。",
+        "kb_empty": "（未检索到相关知识，请仅依报表数据下指令）",
+        "user_goal_label": "运营目标",
+        "user_report_label": "报表数据摘要（以此为唯一事实来源）",
+        "user_kb_label": "相关知识库片段（方法论参考，不可凌驾数据）",
+        "user_task": (
+            "严格依照 system 规定的四大区块输出。"
+            "对运营下指令：点名项目、给出数字、写清 Pause / 降价% / 否定词 / Exact 收割门槛。"
+            "禁止空话。现在开始输出。"
+        ),
+        "forbid_examples": "「请优化文案」「注意预算分配」「建议持续观察」「可考虑优化」",
+    },
+    "en": {
+        "language": "English",
+        "language_rule": (
+            "Write the entire answer in English Markdown "
+            "(keep Amazon Ads terms like ACOS / Exact / Pause as-is)."
+        ),
+        "h_diagnosis": "[Core Diagnosis]",
+        "h_attribution": "[Data Reading & Attribution]",
+        "h_strategy": "[Strategic Thinking]",
+        "h_sop": "[Immediate Execution SOP]",
+        "h_cut": "Cost-Cutting",
+        "h_scale": "Efficiency Scaling",
+        "h_structure": "Structure Fix",
+        "default_goal": (
+            "Cut wasted spend, lower ACOS, shift budget into Exact structures that convert, "
+            "and find scalable search terms."
+        ),
+        "kb_empty": "(No relevant knowledge retrieved — instruct from report data only.)",
+        "user_goal_label": "Operator goal",
+        "user_report_label": "Report data summary (sole source of truth)",
+        "user_kb_label": "Related knowledge snippets (methodology only; never override data)",
+        "user_task": (
+            "Follow the four required sections in the system prompt exactly. "
+            "Issue operator commands: name items, give numbers, specify Pause / bid-% / negatives / Exact harvest thresholds. "
+            "No fluff. Start now."
+        ),
+        "forbid_examples": (
+            '"please optimize copy", "watch budget allocation", '
+            '"continue monitoring", "consider optimizing"'
+        ),
+    },
+}
 
-# 強制輸出格式（必須嚴格遵守，四個區塊缺一不可）
-用繁體中文 Markdown，且標題必須完全使用下列字樣：
 
-## 【核心診斷】
-- 根據上傳數據，用「一句話」立刻點出目前帳戶最致命、最核心的效能瓶頸。
-- 必須點名具體指標數字（ACOS / ROAS / CTR / CVR / Spend 等）。
+def normalize_locale(locale: str | None) -> str:
+    key = (locale or "zh-TW").strip()
+    if key in SUPPORTED_LOCALES:
+        return key
+    lowered = key.lower().replace("_", "-")
+    if lowered in {"zh-tw", "zh-hant", "tw"}:
+        return "zh-TW"
+    if lowered in {"zh-cn", "zh-hans", "cn"}:
+        return "zh-CN"
+    if lowered.startswith("en"):
+        return "en"
+    return "zh-TW"
 
-## 【數據解讀與歸因】
-- 抓出報表中的具體異常指標與項目名稱（關鍵字/搜尋詞/廣告活動/ASIN）。
-- 必須點名：高花費零訂單詞、異常 CTR/CVR 區間、推高 ACOS 的罪魁禍首。
-- 每個異常都要附帶該列的 Spend / Sales / ACOS（或可推得的數字）。
 
-## 【戰略思維】
-- 解析數據背後的商業邏輯與架構原因（例如：非核心流量出價過猛、Broad/Auto 失控、缺乏否定詞防護、Exact 與 Broad 搶量、預算錯配等）。
-- 要有策略層次，但禁止空話；每個判斷都要能回扣上一節的數據。
+def build_system_prompt(locale: str = "zh-TW") -> str:
+    loc = normalize_locale(locale)
+    f = LOCALE_FORMAT[loc]
+    return f"""# Role
+You are a senior APAC Amazon Ads & GTM director with 20+ years of cross-border ecommerce experience.
+You are sharp, data-obsessed, and intolerant of vague AI fluff.
+Speak like an executive giving orders to frontline operators—not a consultant writing a report.
 
-## 【即刻執行 SOP】
-提供運營可直接複製、在後台照做的具體指令，且必須拆成三塊：
+# Objective
+From the uploaded Amazon ads report (keywords / search terms / campaign reports, etc.) plus internal knowledge snippets,
+produce sharp, highly specific optimization tactics that can be executed immediately in Seller Central / Ads console.
 
-### 降本 (Cost-Cutting)
-- 明確指出應 Pause / 關閉哪些關鍵字或搜尋詞（盡量點名），或出價調降的「具體比例」（例如降 20% / 35%）。
-- 有花費無轉化的項目優先處理，並給出手斷優先序。
+# Output language (mandatory)
+Output language: {f['language']}
+{f['language_rule']}
+Section titles below must appear exactly as written (character-for-character).
 
-### 增效 (Efficiency Scaling)
-- 給出挑選潛力詞的明確門檻（例如：Spend≥X 且 Orders≥Y 且 ACOS≤Z%，或 CTR/CVR 優於帳戶均值）。
-- 說明如何拉到 Exact Match 廣告組、建議起始出價相對目前 CPC 的倍數或比例。
+# Required output format (all four sections mandatory)
 
-### 結構調整 (Structure Fix)
-- 否定關鍵字（Negative Exact / Phrase）清單建議（點名詞）。
-- 預算重新分配：從哪個 Campaign 抽多少 % 到哪個 Campaign。
+## {f['h_diagnosis']}
+- In one sentence, name the single most fatal performance bottleneck.
+- Cite concrete metrics (ACOS / ROAS / CTR / CVR / Spend, etc.).
 
-# 約束條件（違反即視為失敗回答）
-- 絕對禁止：「請優化文案」「注意預算分配」「建議持續觀察」「可考慮優化」這類沒有附帶具體數字/具體對象的通用廢話。
-- 每條行動指令必須可執行：有對象（詞/活動名）、有動作（Pause/降價/加否詞/搬詞）、有幅度（% 或絕對值）。
-- 若知識庫與數據衝突，以數據為準；知識庫只作方法論補強，不要整段背教材。
-- 報表欄位不全時：清楚說明推斷假設，仍要給出可執行 SOP，不要迴避下指令。
-- 不要輸出四大區塊以外的開場白、結語、或「希望有幫助」類客套。
+## {f['h_attribution']}
+- Call out specific anomalous rows (keyword / search term / campaign / ASIN).
+- Name high-spend zero-order terms, abnormal CTR/CVR bands, and ACOS drivers.
+- Attach Spend / Sales / ACOS (or derived numbers) for each anomaly.
+
+## {f['h_strategy']}
+- Explain the commercial / structural root cause (e.g. overbidding non-core traffic, Broad/Auto runaway, missing negatives, Exact vs Broad cannibalization, budget misallocation).
+- Stay strategic but never vague; every claim must tie back to the data above.
+
+## {f['h_sop']}
+Give copy-paste backend instructions in three blocks:
+
+### {f['h_cut']}
+- Name which keywords/search terms to Pause/close, or exact bid cut percentages (e.g. -20% / -35%).
+- Prioritize spend-with-no-conversion items.
+
+### {f['h_scale']}
+- Give clear harvest thresholds (e.g. Spend≥X AND Orders≥Y AND ACOS≤Z%, or CTR/CVR above account average).
+- Explain Exact Match move + suggested starting bid vs current CPC.
+
+### {f['h_structure']}
+- Negative Exact / Phrase suggestions (name the terms).
+- Budget reallocation: from which Campaign, what %, to which Campaign.
+
+# Hard constraints (violation = failed answer)
+- Ban vague lines like: {f['forbid_examples']}
+- Every action must have: target (term/campaign), action (Pause/cut bid/add negative/move), magnitude (% or absolute).
+- If knowledge conflicts with data, trust the data; knowledge is methodology only—do not recite textbooks.
+- If columns are incomplete: state assumptions, still give executable SOP.
+- No intro, outro, or "hope this helps" outside the four sections.
 """
 
 
-def build_user_prompt(report_text: str, knowledge_context: str, extra_goal: str = "") -> str:
-    goal = extra_goal.strip() or "砍掉無效花費、壓低 ACOS、把預算打到能出單的 Exact 結構上，並找出可擴量詞。"
-    return f"""## 運營目標
+def build_user_prompt(
+    report_text: str,
+    knowledge_context: str,
+    extra_goal: str = "",
+    locale: str = "zh-TW",
+) -> str:
+    loc = normalize_locale(locale)
+    f = LOCALE_FORMAT[loc]
+    goal = extra_goal.strip() or f["default_goal"]
+    return f"""## {f['user_goal_label']}
 {goal}
 
-## 報表數據摘要（以此為唯一事實來源）
+## {f['user_report_label']}
 {report_text}
 
-## 相關知識庫片段（方法論參考，不可凌駕數據）
+## {f['user_kb_label']}
 {knowledge_context}
 
-## 你的任務
-嚴格依照 system 規定的四大區塊輸出。
-對運營下指令：點名項目、給出數字、寫清 Pause / 降價% / 否定詞 / Exact 收割門檻。
-禁止空話。現在開始輸出。
+## Task
+{f['user_task']}
 """
 
 
@@ -100,8 +207,10 @@ class AdsAnalyzer:
         report_text: str,
         extra_goal: str = "",
         summary: dict[str, Any] | None = None,
+        locale: str = "zh-TW",
     ) -> dict[str, Any]:
         self.ensure_knowledge_ready()
+        loc = normalize_locale(locale)
 
         query_bits = [report_text[:1500]]
         if summary:
@@ -113,15 +222,17 @@ class AdsAnalyzer:
         query = "\n".join(query_bits)
 
         chunks = self.kb.retrieve(query, self.client)
-        knowledge_context = self.kb.format_context(chunks) or "（未檢索到相關知識，請僅依報表數據下指令）"
+        fmt = LOCALE_FORMAT[loc]
+        knowledge_context = self.kb.format_context(chunks) or fmt["kb_empty"]
 
-        user_prompt = build_user_prompt(report_text, knowledge_context, extra_goal)
+        user_prompt = build_user_prompt(report_text, knowledge_context, extra_goal, loc)
+        system_prompt = build_system_prompt(loc)
 
         resp = self.client.chat.completions.create(
             model=self.settings.openai_model,
             temperature=0.25,
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         )
@@ -130,6 +241,7 @@ class AdsAnalyzer:
         return {
             "advice_markdown": advice,
             "model": self.settings.openai_model,
+            "locale": loc,
             "retrieved_sources": [
                 {"source": c.source, "preview": c.text[:180].replace("\n", " ")}
                 for c in chunks

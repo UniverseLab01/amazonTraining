@@ -81,6 +81,7 @@ class AnalyzeResponse(BaseModel):
     retrieved_sources: List[Dict[str, Any]] = Field(default_factory=list)
     summary: Optional[Dict[str, Any]] = None
     plan: str = "trial"
+    locale: Optional[str] = None
     trial_remaining: Optional[int] = None
     trial_limit: Optional[int] = None
     paid_remaining: Optional[int] = None
@@ -282,6 +283,7 @@ async def analyze_report(
     goal: str = Form("", description="客戶優化目標"),
     plan: str = Form("trial", description="trial | starter | pro"),
     email: str = Form("", description="結帳 email（付費額度同步）"),
+    locale: str = Form("zh-TW", description="zh-TW | zh-CN | en — 分析結果語言"),
 ):
     settings = get_settings()
     if not settings.has_valid_api_key():
@@ -347,7 +349,12 @@ async def analyze_report(
 
     try:
         analyzer = _get_analyzer()
-        result = analyzer.analyze(report_text, extra_goal=goal, summary=summary)
+        result = analyzer.analyze(
+            report_text,
+            extra_goal=goal,
+            summary=summary,
+            locale=locale,
+        )
     except HTTPException:
         raise
     except Exception as e:
