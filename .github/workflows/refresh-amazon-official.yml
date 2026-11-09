@@ -1,0 +1,56 @@
+# 週更備援：更新 amazon_official/auto 並可選觸發正式 API
+# Secrets：OPENAI_API_KEY（必填）
+#          KNOWLEDGE_REFRESH_URL + KNOWLEDGE_REFRESH_SECRET（可選，打正式 API）
+name: Weekly refresh Amazon official knowledge
+
+on:
+  schedule:
+    # 週日 16:30 UTC ≈ 週一 00:30 台北（略晚於 API cron 00:05）
+    - cron: "30 16 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Refresh summaries + local ingest
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/refresh_amazon_official.py
+
+      - name: Commit knowledge files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/knowledge/amazon_official/auto data/knowledge/changelogs || true
+          if git diff --staged --quiet; then
+            echo "No knowledge file changes"
+          else
+            git commit -m "chore: weekly auto-refresh amazon_official"
+            git push
+          fi
+
+      - name: Ping production API (optional)
+        if: ${{ secrets.KNOWLEDGE_REFRESH_URL != '' && secrets.KNOWLEDGE_REFRESH_SECRET != '' }}
+        env:
+          KNOWLEDGE_REFRESH_URL: ${{ secrets.KNOWLEDGE_REFRESH_URL }}
+          KNOWLEDGE_REFRESH_SECRET: ${{ secrets.KNOWLEDGE_REFRESH_SECRET }}
+        run: |
+          curl -sS -f -X POST "$KNOWLEDGE_REFRESH_URL" \
+            -H "Authorization: Bearer $KNOWLEDGE_REFRESH_SECRET" \
+            --max-time 600 | head -c 2000
+          echo

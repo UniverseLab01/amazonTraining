@@ -54,9 +54,9 @@ python scripts/refresh_amazon_official.py
 # 然後重啟 uvicorn（若未走 API reload）
 ```
 
-官網正式上線後建議開啟：
-- GitHub Actions 每週 refresh（repo secret: `OPENAI_API_KEY`）
-- Fly cron → `POST /api/admin/refresh-official-knowledge`（`KNOWLEDGE_REFRESH_SECRET`）
+官網正式上線後建議開啟**週更**（詳見 `data/knowledge/amazon_official/WEEKLY_REFRESH.md`）：
+- 主：每週一 00:05 台北 → `bash scripts/cron-weekly-refresh.sh`／外部 cron 打 API
+- 備：GitHub Actions 每週一 00:30 台北（repo secret: `OPENAI_API_KEY`）
 
 ## 快速開始
 
