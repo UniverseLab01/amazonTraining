@@ -49,8 +49,14 @@ npm run dev
 ```bash
 python scripts/ingest_amazon_official.py --dry-run   # 只看會索引哪些檔
 python scripts/ingest_amazon_official.py --force     # 重建 embedding
-# 然後重啟 uvicorn
+# 或自動抓 sources.json 允許頁並摘要：
+python scripts/refresh_amazon_official.py
+# 然後重啟 uvicorn（若未走 API reload）
 ```
+
+官網正式上線後建議開啟：
+- GitHub Actions 每週 refresh（repo secret: `OPENAI_API_KEY`）
+- Fly cron → `POST /api/admin/refresh-official-knowledge`（`KNOWLEDGE_REFRESH_SECRET`）
 
 ## 快速開始
 
@@ -95,6 +101,7 @@ streamlit run app/streamlit_app.py
 | `RAG_TOP_K_PLAYBOOK` | playbook 檢索數（預設 6） |
 | `RAG_TOP_K_OFFICIAL` | 官方層檢索數（預設 3） |
 | `RAG_TOP_K` | 相容舊參數（可選） |
+| `KNOWLEDGE_REFRESH_SECRET` | 正式環境觸發官方層自動更新的 Bearer |
 
 首次分析會建立 `data/embeddings_cache/`，之後會重用。
 

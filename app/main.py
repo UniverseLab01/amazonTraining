@@ -25,6 +25,8 @@ from app.services.ip_quota import (
     trial_status,
 )
 from app.services.llm_analyzer import AdsAnalyzer
+from app.services.knowledge_base import reset_knowledge_base
+from app.services.official_refresh import refresh_official_knowledge
 from app.services.paid_entitlements import consume_one as consume_paid
 from app.services.paid_entitlements import get_entitlement as get_paid_entitlement
 from app.services.paddle_webhook import handle_paddle_event, verify_paddle_signature
@@ -231,6 +233,43 @@ def health():
         "api_key_configured": settings.has_valid_api_key(),
         "model": settings.openai_model,
     }
+
+
+@app.post("/api/admin/refresh-official-knowledge")
+def admin_refresh_official_knowledge(request: Request):
+    """排程／手動更新 Amazon 官方摘要層。需 Authorization: Bearer <KNOWLEDGE_REFRESH_SECRET>。"""
+    settings = get_settings()
+    secret = (settings.knowledge_refresh_secret or "").strip()
+    if not secret:
+        raise HTTPException(
+            status_code=503,
+            detail="未設定 KNOWLEDGE_REFRESH_SECRET，拒絕刷新。",
+        )
+    auth = request.headers.get("authorization") or request.headers.get("Authorization") or ""
+    token = auth.removeprefix("Bearer ").strip() if auth.lower().startswith("bearer ") else ""
+    if not token or token != secret:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    try:
+        result = refresh_official_knowledge(settings, force_ingest=True)
+    except Exception as e:
+        logger.exception("official knowledge refresh failed")
+        raise HTTPException(status_code=502, detail=str(e)[:500]) from e
+
+    # 讓運行中的 API 立刻載入新索引
+    try:
+        reset_knowledge_base()
+        analyzer = AdsAnalyzer(settings)
+        analyzer.ensure_knowledge_ready()
+        app.state.analyzer = analyzer
+        result["reloaded"] = True
+        result["kb_chunks"] = dict(analyzer.kb.stats)
+    except Exception as e:
+        logger.warning("refresh ok but reload failed: %s", e)
+        result["reloaded"] = False
+        result["reload_error"] = str(e)[:300]
+
+    return result
 
 
 @app.get("/api/trial-quota", response_model=TrialQuotaResponse)

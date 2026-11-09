@@ -30,3 +30,19 @@ status: reviewed
 ## 與 playbook 的優先序（分析時）
 
 報表數據 > playbook 方法論 > 本層官方摘要（合規相關以本層為準）。
+
+## 自動更新（官網正式上線後）
+
+1. 編輯 `sources.json`（只允許清單內的 HTTPS URL）
+2. 本機／CI：`python scripts/refresh_amazon_official.py`  
+   → 寫入 `auto/auto-*.md` + changelog → 重建 embedding
+3. GitHub Actions：`.github/workflows/refresh-amazon-official.yml`（每週）  
+   → 需 secret `OPENAI_API_KEY`
+4. 正式 API（Fly）：設定 `KNOWLEDGE_REFRESH_SECRET`，用 cron 打：
+
+```bash
+curl -X POST https://api.universelabai.com/api/admin/refresh-official-knowledge \
+  -H "Authorization: Bearer $KNOWLEDGE_REFRESH_SECRET"
+```
+
+自動檔在 `auto/`；人工精修放根目錄或先放 `staging/`。

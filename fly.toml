@@ -8,6 +8,10 @@
 #   fly deploy
 #
 # 區域建議：sin（新加坡）或 hkg（若可用）
+#
+# 官網正式上線後：設 KNOWLEDGE_REFRESH_SECRET，並用外部 cron（或 GitHub Actions）週更：
+#   curl -X POST https://api.你的域名/api/admin/refresh-official-knowledge \
+#     -H "Authorization: Bearer $KNOWLEDGE_REFRESH_SECRET"
 
 app = "universe-lab-api"
 primary_region = "sin"

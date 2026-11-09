@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     rag_top_k_official: int = 3
     rag_chunk_max_chars: int = 2000
 
+    # 正式環境排程／手動觸發官方層更新（Bearer token）
+    knowledge_refresh_secret: str = ""
+
     upload_dir: str = str(ROOT_DIR / "uploads")
     max_upload_mb: int = 20
     trial_limit_per_ip: int = 2
