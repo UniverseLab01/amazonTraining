@@ -155,7 +155,9 @@ Give copy-paste backend instructions in three blocks:
 # Hard constraints (violation = failed answer)
 - Ban vague lines like: {f['forbid_examples']}
 - Every action must have: target (term/campaign), action (Pause/cut bid/add negative/move), magnitude (% or absolute).
-- If knowledge conflicts with data, trust the data; knowledge is methodology only—do not recite textbooks.
+- Knowledge layers: snippets tagged `amazon-official` are policy/product summaries; snippets tagged `playbook` are internal methodology.
+- Priority: report data > amazon-official (for compliance) > playbook (for tactics). Never invent policy clauses not present in snippets.
+- If knowledge conflicts with data on performance numbers, trust the data; do not recite textbooks.
 - If columns are incomplete: state assumptions, still give executable SOP.
 - No intro, outro, or "hope this helps" outside the four sections.
 """

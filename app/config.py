@@ -29,7 +29,12 @@ class Settings(BaseSettings):
     openai_embedding_model: str = "text-embedding-3-small"
 
     knowledge_path: str = str(ROOT_DIR / "data" / "amazon_huge_knowledge.txt")
-    rag_top_k: int = 8
+    # 官方政策／產品摘要 + changelogs（雙來源 RAG）
+    amazon_official_dir: str = str(ROOT_DIR / "data" / "knowledge" / "amazon_official")
+    changelogs_dir: str = str(ROOT_DIR / "data" / "knowledge" / "changelogs")
+    rag_top_k: int = 8  # 相容舊設定；實際以 playbook + official 為準
+    rag_top_k_playbook: int = 6
+    rag_top_k_official: int = 3
     rag_chunk_max_chars: int = 2000
 
     upload_dir: str = str(ROOT_DIR / "uploads")
@@ -58,6 +63,24 @@ class Settings(BaseSettings):
     @property
     def knowledge_file(self) -> Path:
         path = Path(self.knowledge_path)
+        if not path.is_absolute():
+            path = ROOT_DIR / path
+        return path
+
+    @property
+    def knowledge_root(self) -> Path:
+        return ROOT_DIR / "data" / "knowledge"
+
+    @property
+    def amazon_official_path(self) -> Path:
+        path = Path(self.amazon_official_dir)
+        if not path.is_absolute():
+            path = ROOT_DIR / path
+        return path
+
+    @property
+    def changelogs_path(self) -> Path:
+        path = Path(self.changelogs_dir)
         if not path.is_absolute():
             path = ROOT_DIR / path
         return path

@@ -1,6 +1,6 @@
 # Amazon Ads 智能分析服務
 
-上傳亞馬遜廣告報表（Excel / CSV），結合 `amazon_huge_knowledge.txt` 培訓知識庫，透過 LLM 產出可執行的廣告優化建議。
+上傳亞馬遜廣告報表（Excel / CSV），結合私有 playbook + Amazon 官方摘要知識庫（雙來源 RAG），透過 LLM 產出可執行的廣告優化建議。
 
 ## 專案結構
 
@@ -13,15 +13,19 @@ amazonTraining/
 │   ├── config.py               # 環境變數設定
 │   └── services/
 │       ├── report_parser.py    # Excel/CSV 解析與指標摘要
-│       ├── knowledge_base.py   # 知識庫分段 + embedding RAG
+│       ├── knowledge_base.py   # playbook + amazon_official 雙來源 RAG
 │       └── llm_analyzer.py     # LLM 分析與建議生成
 ├── data/
-│   └── amazon_huge_knowledge.txt
+│   ├── amazon_huge_knowledge.txt          # playbook（私有方法論）
+│   └── knowledge/
+│       ├── amazon_official/               # 官方政策／產品摘要
+│       └── changelogs/                    # 變更短記
+├── scripts/
+│   └── ingest_amazon_official.py          # 重建官方層 embedding
 ├── uploads/
 ├── requirements.txt
 └── .env.example
 ```
-
 ### 官網（Universe Lab Landing）
 
 ```bash
@@ -38,7 +42,15 @@ npm run dev
 上傳報表 → 解析/彙總指標 → RAG 檢索知識庫 → LLM 生成建議 → 回傳 Markdown
 ```
 
-知識庫約 3MB，**不會整份塞進 prompt**；會先分段、建立 embedding 快取，再依報表內容取 Top-K 相關片段。
+知識庫**不會整份塞進 prompt**；會分段、建立 embedding 快取，再依報表內容分別從 **playbook** 與 **amazon_official** 取 Top-K。
+
+新增／更新官方摘要後：
+
+```bash
+python scripts/ingest_amazon_official.py --dry-run   # 只看會索引哪些檔
+python scripts/ingest_amazon_official.py --force     # 重建 embedding
+# 然後重啟 uvicorn
+```
 
 ## 快速開始
 
@@ -77,8 +89,12 @@ streamlit run app/streamlit_app.py
 | `OPENAI_BASE_URL` | 可接 Azure / OpenRouter 等相容端點 |
 | `OPENAI_MODEL` | 預設 `gpt-4o-mini` |
 | `OPENAI_EMBEDDING_MODEL` | 預設 `text-embedding-3-small` |
-| `KNOWLEDGE_PATH` | 知識庫路徑 |
-| `RAG_TOP_K` | 檢索片段數（預設 8） |
+| `KNOWLEDGE_PATH` | playbook 路徑 |
+| `AMAZON_OFFICIAL_DIR` | 官方摘要目錄 |
+| `CHANGELOGS_DIR` | 變更短記目錄 |
+| `RAG_TOP_K_PLAYBOOK` | playbook 檢索數（預設 6） |
+| `RAG_TOP_K_OFFICIAL` | 官方層檢索數（預設 3） |
+| `RAG_TOP_K` | 相容舊參數（可選） |
 
 首次分析會建立 `data/embeddings_cache/`，之後會重用。
 

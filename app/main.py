@@ -218,10 +218,16 @@ f.addEventListener('submit', async (e) => {
 @app.get("/health")
 def health():
     settings = get_settings()
+    kb_stats = {}
+    analyzer = getattr(app.state, "analyzer", None)
+    if analyzer is not None and getattr(analyzer, "kb", None) is not None:
+        kb_stats = dict(getattr(analyzer.kb, "stats", {}) or {})
     return {
         "status": "ok",
         "knowledge_exists": settings.knowledge_file.exists(),
-        "kb_ready": bool(getattr(app.state, "analyzer", None)),
+        "official_dir_exists": settings.amazon_official_path.exists(),
+        "kb_ready": bool(analyzer),
+        "kb_chunks": kb_stats,
         "api_key_configured": settings.has_valid_api_key(),
         "model": settings.openai_model,
     }
